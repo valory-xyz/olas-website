@@ -300,7 +300,7 @@
   width: 130px;
   height: 40px;
   border-radius: 10px;
-  color: #617084;
+  color: #5c6a7e;
   font-size: 16px;
   line-height: 24px;
 }
@@ -400,7 +400,7 @@
 }
 .pc-run.is-stopping {
   background: #fff;
-  color: #617084;
+  color: #5c6a7e;
   box-shadow: inset 0 0 0 1px #dfe6ec;
 }
 .pc-run.is-hover.is-start {
@@ -472,7 +472,7 @@
   gap: 8px;
 }
 .pc-metric dt {
-  color: #617084;
+  color: #5c6a7e;
 }
 .pc-metric dd {
   display: flex;
@@ -522,7 +522,7 @@
   border: 1px solid #dfe6ec;
   border-radius: 8px;
   background: #f4f7fa;
-  color: #617084;
+  color: #5c6a7e;
   font-size: 12px;
   line-height: 16px;
 }
@@ -574,7 +574,7 @@
 .pc-window time {
   flex: none;
   padding-top: 2px;
-  color: #617084;
+  color: #5c6a7e;
   font-size: 12px;
   line-height: 16px;
 }
@@ -590,7 +590,7 @@
 }
 .pc-fields dt {
   flex: none;
-  color: #617084;
+  color: #5c6a7e;
 }
 .pc-fields dd {
   font-weight: 500;
@@ -703,7 +703,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #617084;
+  color: #5c6a7e;
 }
 .pc-input {
   display: flex;
@@ -729,7 +729,7 @@
   position: absolute;
   top: 4px;
   left: 8px;
-  color: #617084;
+  color: #5c6a7e;
 }
 .pc-caret {
   display: inline-block;
@@ -755,7 +755,7 @@
   box-sizing: border-box;
   padding: 4px 8px;
   border-radius: 10px;
-  color: #617084;
+  color: #5c6a7e;
 }
 .pc-chip-icon {
   position: relative;

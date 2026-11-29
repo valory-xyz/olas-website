@@ -11,7 +11,7 @@ const PageWrapper = ({ children }: PageWrapperProps) => (
     <OcbAgentBanner />
     <Header />
 
-    {children}
+    <main>{children}</main>
     <Footer />
   </>
 );

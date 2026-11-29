@@ -91,7 +91,11 @@ const Hero = ({ showFeature = false }: { showFeature?: boolean }) => (
           Olas enables everyone to own and monetize their AI agents.
         </div>
 
-        <Link href="#pearl" className="mx-auto flex flex-col items-center pointer-events-auto">
+        <Link
+          href="#pearl"
+          aria-label="Scroll to explore Pearl"
+          className="mx-auto flex flex-col items-center pointer-events-auto"
+        >
           <svg width="24" height="14" viewBox="0 0 24 14" className="animate-scroll-fade">
             <polyline
               points="2,2 12,11 22,2"
