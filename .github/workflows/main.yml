@@ -199,6 +199,38 @@ jobs:
       - name: Check production dependency licenses
         run: yarn license-check
 
+  lighthouse:
+    name: Lighthouse (homepage)
+    # NON-BLOCKING PILOT: deliberately NOT in `all-checks-passed.needs` below, so
+    # it reports Lighthouse scores (accessibility, best-practices, SEO, perf) on
+    # each PR without gating merges. Assertions are `warn` level (see
+    # lighthouserc.json); once the baseline is confirmed stable, promote the
+    # accessibility assertion to `error` and add this job to that `needs:` array
+    # (+ branch protection) to gate on a11y regressions.
+    #
+    # Builds with no secrets: pages degrade to empty states (getStaticProps reads
+    # blob snapshots that are absent in CI), which is enough for the
+    # accessibility / best-practices / SEO audits this job tracks.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: 'yarn'
+      - name: Activate pinned Yarn via Corepack
+        run: |
+          corepack enable
+          corepack prepare yarn@1.22.22 --activate
+      - name: Install modules
+        run: yarn install --frozen-lockfile
+      - name: Build
+        run: yarn build
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@3e7e23fb74242897f95c0ba9cabad3d0227b9b18 # v12.6.2
+        with:
+          configPath: ./lighthouserc.json
+
   all-checks-passed:
     # Single aggregate gate for branch protection. Keep this job's `needs`
     # list in sync with every mandatory job above — branch protection requires
