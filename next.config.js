@@ -16,6 +16,9 @@ module.exports = withPlausibleProxy()({
   experimental: {
     scrollRestoration: true,
     optimizePackageImports: ['lodash'],
+    // Inline above-the-fold CSS and load the full stylesheet async (via critters)
+    // so the ~23 KB global stylesheet no longer render-blocks first paint.
+    optimizeCss: true,
   },
   async redirects() {
     return [
