@@ -620,33 +620,7 @@ export const dailyBasiusPerformancesSquidQuery = gql`
   }
 `;
 
-export const dailyAgentsFunPerformancesQuery = gql`
-  query DailyPerformance($timestamp_gt: Int!, $timestamp_lt: Int!) {
-    dailyAgentPerformances(
-      where: {
-        and: [
-          { agentId: 43 }
-          { dayTimestamp_gt: $timestamp_gt }
-          { dayTimestamp_lt: $timestamp_lt }
-        ]
-      }
-      orderBy: dayTimestamp
-      orderDirection: desc
-    ) {
-      id
-      dayTimestamp
-      activeMultisigCount
-    }
-    _meta {
-      hasIndexingErrors
-      block {
-        number
-      }
-    }
-  }
-`;
-
-// OpenReader twin of `dailyAgentsFunPerformancesQuery` (see `registryGlobalsSquidQuery`).
+// Agents.fun daily active agents for the /data page (OpenReader, see `registryGlobalsSquidQuery`).
 export const dailyAgentsFunPerformancesSquidQuery = gql`
   query DailyPerformanceSquid($timestamp_gt: BigInt!, $timestamp_lt: BigInt!) {
     dailyAgentPerformances(

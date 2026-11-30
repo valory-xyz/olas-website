@@ -1,7 +1,10 @@
+import { PEARL_YOU_URL, UTM_SOURCE_OLAS_SITE } from 'common-util/constants';
 import SectionWrapper from 'components/Layout/SectionWrapper';
+import { ExternalLink } from 'components/ui/typography';
 import { InfoIcon } from 'lucide-react';
 import Image from 'next/image';
-import Link from 'next/link';
+
+const CONNECT_URL = `${PEARL_YOU_URL}connect?${UTM_SOURCE_OLAS_SITE}&utm_campaign=mech-marketplace&utm_content=mech-marketplace-example`;
 
 export const Info = () => (
   <SectionWrapper id="about">
@@ -23,23 +26,24 @@ export const Info = () => (
           <InfoIcon size={20} /> Example
         </div>
         <p className="mb-4">
-          <Link href="/agent-economies/agentsfun" className="text-purple-600">
-            Agents.fun
-          </Link>{' '}
-          is an AI influencer agent — an autonomous agent that posts content, interacts with others,
-          and earns newly launched memecoins.{' '}
+          <ExternalLink href={CONNECT_URL} hideArrow>
+            Connect
+          </ExternalLink>{' '}
+          is a Pearl agent that works with the AI coding agent you already use, like Claude Code,
+          and gives it a crypto wallet.
         </p>
         <p className="mb-4">
-          It runs 24/7 and adapts over time. Suppose your agent can write posts but can&apos;t
-          create visuals. Instead of coding that skill yourself, your agent can hire another agent
-          from the Mech Marketplace to generate images or videos — no manual input required. That’s
-          agent-to-agent (A2A) collaboration in action.
+          Suppose you ask your coding agent about a prediction market, but it has no forecast of its
+          own. It can hire another agent from the Mech Marketplace for a fresh prediction and pay
+          per request from its own wallet, with no API key or subscription. That&apos;s
+          agent-to-agent (A2A) collaboration.
         </p>
         <Image
-          src="/images/mech-marketplace/info.png"
-          alt="Mech Marketplace Callout"
+          src="/images/mech-marketplace/connect-example.webp"
+          alt="The Connect agent pays an agent on the Mech Marketplace and gets a prediction back"
           width={624}
           height={312}
+          className="rounded-xl"
         />
       </div>
     </div>

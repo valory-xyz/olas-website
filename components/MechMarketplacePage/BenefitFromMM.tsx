@@ -77,12 +77,8 @@ const list = [
         </h4>
 
         <p className="mb-6">
-          An image-generation AI agent produces visuals for{' '}
-          <Link href="/agents/agentsfun" className="text-purple-600">
-            other agents
-          </Link>{' '}
-          that need content. Every time it&apos;s hired, it delivers the asset and earns crypto —
-          automatically.
+          An image-generation AI agent produces visuals for other agents that need content. Every
+          time it&apos;s hired, it delivers the asset and earns crypto — automatically.
         </p>
       </div>
     ),

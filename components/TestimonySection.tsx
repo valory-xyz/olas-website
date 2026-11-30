@@ -5,11 +5,15 @@ import SectionWrapper from './Layout/SectionWrapper';
 import { Card } from './ui/card';
 import { ExternalLink } from './ui/typography';
 
-export const TestimonySection = ({ id, isQuote = false, folderName, title, list }) => (
+export const TestimonySection = ({ id, isQuote = false, folderName, title, list, columns = 3 }) => (
   <SectionWrapper id={id} customClasses="px-4 py-16 border-y" backgroundType="GRAY_GRADIENT">
     <h2 className={`${SUB_HEADER_CLASS} text-center mb-6`}>{title}</h2>
     {isQuote ? (
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-7xl mx-auto">
+      <div
+        className={`grid grid-cols-1 gap-4 mx-auto ${
+          columns === 2 ? 'md:grid-cols-2 max-w-5xl' : 'md:grid-cols-3 max-w-7xl'
+        }`}
+      >
         {list.map((item, index) => (
           <Card
             key={index}

@@ -130,6 +130,11 @@ module.exports = withPlausibleProxy()({
         permanent: true,
       },
       {
+        source: '/agent-economies/agentsfun',
+        destination: '/deprecated-usecases',
+        permanent: true,
+      },
+      {
         source: '/academy',
         destination: '/404',
         permanent: false,

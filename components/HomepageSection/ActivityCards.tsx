@@ -14,7 +14,7 @@ import { MARKETPLACE_FEE_TOKENS, TOKEN_ICONS } from './Flywheel/constants';
 
 const imgPath = '/images/homepage/activity/';
 
-const agents = ['predict', 'babydegen', 'mech', 'agentsfun'];
+const agents = ['predict', 'babydegen', 'mech', 'connect'];
 
 type ActivityValueProps = {
   LinkComponent: React.ComponentType<{
@@ -422,7 +422,12 @@ const AGENT_TILE_GRADIENTS: Record<string, string> = {
   predict: 'linear-gradient(119.14deg, #E4E9FB 0%, #FAE4FB 100.04%)',
   babydegen: 'linear-gradient(119.14deg, #E4E9FB 0%, #FAE4FB 100.04%)',
   mech: 'linear-gradient(119.14deg, #D4F2F1 0%, #DCF4EE 100.04%)',
-  agentsfun: 'linear-gradient(119.14deg, #FBEAD0 0%, #E0EBEB 49.54%, #C7E1FF 100.04%)',
+  connect: 'linear-gradient(119.14deg, #DDF0FB 0%, #ECE4FB 100.04%)',
+};
+
+// Icons live in /images/homepage/activity/ unless listed here.
+const AGENT_TILE_ICONS: Record<string, string> = {
+  connect: '/images/connect-econ-page/connect-economy-logo-128.png',
 };
 
 export const AgentsGrid = () => (
@@ -438,7 +443,7 @@ export const AgentsGrid = () => (
           }}
         >
           <Image
-            src={`/images/homepage/activity/${item}.png`}
+            src={AGENT_TILE_ICONS[item] ?? `/images/homepage/activity/${item}.png`}
             alt={item}
             width={56}
             height={56}
