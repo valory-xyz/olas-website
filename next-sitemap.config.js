@@ -12,16 +12,6 @@ const REDIRECTED_AGENT_SLUGS = new Set([
   'optimus-agent', // -> /agents/babydegen
   'modius-agent', // -> /agents/babydegen
   'mech', // -> /agents/ai-mechs
-  // Retired agents -> /deprecated-usecases
-  'agentsfun',
-  'shorts',
-  'autonomous-keeper-service',
-  'price-oracle',
-  'ml-apy-prediction-oracle',
-  'autonomous-fund',
-  'governatooorr',
-  'el-collectooorr',
-  'olas-messaging',
 ]);
 
 /**

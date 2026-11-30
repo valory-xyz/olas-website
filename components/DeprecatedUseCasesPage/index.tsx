@@ -7,6 +7,8 @@ import agents from 'data/agents.json';
 import Image from 'next/image';
 import Link from 'next/link';
 
+const servicePath = (service) => service.path || `/agents/${service.slug}`;
+
 export const DeprecatedUseCases = () => {
   const deprecatedItems = agents.filter((item) => item.deprecated === true);
 
@@ -19,13 +21,9 @@ export const DeprecatedUseCases = () => {
           </h1>
         </div>
         <div className="grid md:grid-cols-2 gap-4 mb-20">
-          {deprecatedItems.map((item) => {
-            const card = (
-              <Card
-                className={`activity-card-opaque h-full flex flex-row gap-4 p-4 ${
-                  item.path ? 'hover:bg-white duration-150 hover:cursor-pointer' : ''
-                }`}
-              >
+          {deprecatedItems.map((item) => (
+            <Link key={item.id} href={servicePath(item)}>
+              <Card className="activity-card-opaque h-full flex flex-row hover:bg-white duration-150 hover:cursor-pointer gap-4 p-4">
                 <Image
                   src={`/images/agents/${item.iconFilename}`}
                   alt={`${item.name} icon`}
@@ -38,17 +36,8 @@ export const DeprecatedUseCases = () => {
                   <p className="text-slate-600">{item.shortDescription}</p>
                 </div>
               </Card>
-            );
-
-            // Most retired agents have no page left; only link the ones whose `path` still exists.
-            return item.path ? (
-              <Link key={item.id} href={item.path}>
-                {card}
-              </Link>
-            ) : (
-              <div key={item.id}>{card}</div>
-            );
-          })}
+            </Link>
+          ))}
         </div>
         <div className="flex max-sm:flex-col gap-4 w-fit mx-auto">
           <Button variant="default" size="lg" className="max-sm:w-full w-fit mx-auto" asChild>

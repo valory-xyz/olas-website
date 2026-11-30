@@ -6,7 +6,7 @@ const AgentsPage = () => (
   <PageWrapper>
     <Meta
       pageTitle="Agents"
-      description="Explore Olas' ecosystem of AI Agents—from sovereign agents you can run locally, like Modius and Optimus, to decentralized agents like Mech, powered by multi-operator consensus."
+      description="Explore Olas' ecosystem of AI Agents—from sovereign agents you can run locally, like Polystrat, Basius, and Optimus, to decentralized agents like Mech, powered by multi-operator consensus."
       ogPath="agents"
     />
     <Agents />
