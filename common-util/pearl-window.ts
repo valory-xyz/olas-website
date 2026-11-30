@@ -746,7 +746,7 @@ export function initPearlWindow(
     // Messages only chip: purple with a cross while on.
     css(el.chipBg, 'opacity', String(chipOn));
     css(el.chipIcons[1], 'opacity', String(chipOn));
-    css(el.chipLabel, 'color', chipOn ? '#7e22ce' : '#617084');
+    css(el.chipLabel, 'color', chipOn ? '#7e22ce' : '#5c6a7e');
     css(el.chipX, 'width', chipOn ? '12px' : '0px');
     const chipPress = t.chipClick && !swapped ? bump(prog(at, t.chipClick - 0.04, 0.2)) : 0;
     css(el.chip, 'transform', `scale(${(1 - 0.06 * chipPress).toFixed(3)})`);
