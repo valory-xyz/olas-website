@@ -221,10 +221,11 @@
     "appUrl": "",
     "marketingUrl": "",
     "buildUrl": "",
-    "iconFilename": "agentsfun.png",
+    "iconFilename": "agentsfun.svg",
     "demo": false,
     "deprecated": true,
-    "builder": "Valory"
+    "builder": "Valory",
+    "path": "/agents/agentsfun"
   },
   {
     "id": "7f3c9a1e-69f1-4e26-9323-0c0e1dbdd021",
@@ -239,6 +240,7 @@
     "iconFilename": "shorts.svg",
     "demo": false,
     "deprecated": true,
-    "builder": "Valory"
+    "builder": "Valory",
+    "path": "/agents/shorts"
   }
 ]

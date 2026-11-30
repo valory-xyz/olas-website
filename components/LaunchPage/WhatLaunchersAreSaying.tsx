@@ -67,5 +67,6 @@ export const WhatLaunchersAreSaying = () => (
     folderName="launch-page"
     title="What Launchers are saying"
     list={quotes}
+    columns={2}
   />
 );
