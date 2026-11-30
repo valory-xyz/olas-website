@@ -9,7 +9,10 @@ export const StaleIndicator = ({ status }: StaleIndicatorProps) => {
   return (
     <Tooltip.Provider>
       <Tooltip.Root delayDuration={0}>
-        <Tooltip.Trigger className="text-amber-500 inline-flex items-center">
+        <Tooltip.Trigger
+          aria-label="Data freshness information"
+          className="text-amber-500 inline-flex items-center"
+        >
           <Info size={20} />
         </Tooltip.Trigger>
         <Tooltip.Content

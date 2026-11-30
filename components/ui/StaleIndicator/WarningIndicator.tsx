@@ -10,7 +10,10 @@ export const WarningIndicator = ({ children }: WarningIndicatorProps) => {
   return (
     <Tooltip.Provider>
       <Tooltip.Root delayDuration={0}>
-        <Tooltip.Trigger className="text-amber-500 inline-flex items-center">
+        <Tooltip.Trigger
+          aria-label="More information"
+          className="text-amber-500 inline-flex items-center"
+        >
           <Info size={20} />
         </Tooltip.Trigger>
         <Tooltip.Content

@@ -163,6 +163,7 @@ export const TokenAddress = () => {
             <p className="break-all">{currentAddress}</p>
             <button
               onClick={getTokenAddress}
+              aria-label="Copy token address"
               className="p-1 place-items-center w-8 h-8 border rounded-md border-slate-300"
             >
               <Copy size={16} />
