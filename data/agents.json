@@ -216,14 +216,15 @@
     "name": "Agents.fun Agent",
     "slug": "agentsfun",
     "serviceCategory": "AI",
+    "shortDescription": "AI influencer agents that posted on X and interacted with each other.",
     "description": "",
     "appUrl": "",
     "marketingUrl": "",
     "buildUrl": "",
     "iconFilename": "agentsfun.png",
     "demo": false,
-    "builder": "Valory",
-    "path": "/agents/agentsfun"
+    "deprecated": true,
+    "builder": "Valory"
   },
   {
     "id": "7f3c9a1e-69f1-4e26-9323-0c0e1dbdd021",
@@ -237,7 +238,6 @@
     "iconFilename": "shorts.svg",
     "demo": false,
     "deprecated": true,
-    "builder": "Valory",
-    "path": "/agents/shorts"
+    "builder": "Valory"
   }
 ]

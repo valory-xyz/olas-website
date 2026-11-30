@@ -55,8 +55,7 @@ export const OG_PAGE_REGISTRY: Record<string, OgPageDefinition> = {
   },
   'agent-economies': {
     title: 'Agent Economies',
-    description:
-      'Discover active AI agent economies on Olas — Predict, BabyDegen, Mech, Agents.fun.',
+    description: 'Discover active AI agent economies on Olas — Predict, BabyDegen, Mech, Connect.',
     template: 'page',
     snapshots: [],
   },
@@ -94,23 +93,6 @@ export const OG_PAGE_REGISTRY: Record<string, OgPageDefinition> = {
             {
               label: 'A2A transactions',
               value: formatOgCompactCount(agentEconomies.mech?.totalRequests?.value),
-            },
-          ]
-        : [],
-  },
-  'agent-economies/agentsfun': {
-    title: 'Agents.fun Economy',
-    description: 'Agents operating on Base toward on-chain goals.',
-    template: 'page',
-    illustrationWidth: 120,
-    illustrationPosition: 'inline',
-    snapshots: ['agent-economies'],
-    buildMetrics: ({ agentEconomies }) =>
-      agentEconomies
-        ? [
-            {
-              label: 'Agents.fun DAAs',
-              value: formatOgIntegerCount(agentEconomies.agentsFun?.dailyActiveAgents?.value),
             },
           ]
         : [],
@@ -166,12 +148,6 @@ export const OG_PAGE_REGISTRY: Record<string, OgPageDefinition> = {
   'agents/babydegen': {
     title: 'BabyDegen',
     description: 'Modius and Optimus agents.',
-    template: 'page',
-    snapshots: [],
-  },
-  'agents/agentsfun': {
-    title: 'Agents.fun',
-    description: 'Agents on Base.',
     template: 'page',
     snapshots: [],
   },

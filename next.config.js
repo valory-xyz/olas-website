@@ -129,6 +129,19 @@ module.exports = withPlausibleProxy()({
         destination: '/agents/ai-mechs',
         permanent: true,
       },
+      // Retired agents: their pages are gone and /deprecated-usecases lists them.
+      ...[
+        '/agents/agentsfun',
+        '/agent-economies/agentsfun',
+        '/agents/shorts',
+        '/agents/autonomous-keeper-service',
+        '/agents/price-oracle',
+        '/agents/ml-apy-prediction-oracle',
+        '/agents/autonomous-fund',
+        '/agents/governatooorr',
+        '/agents/el-collectooorr',
+        '/agents/olas-messaging',
+      ].map((source) => ({ source, destination: '/deprecated-usecases', permanent: true })),
       {
         source: '/academy',
         destination: '/404',

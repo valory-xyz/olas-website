@@ -45,21 +45,6 @@
         "image": "/images/agents/optimus-agent.png",
         "link": "/agents/babydegen#optimus-agent",
         "isUnderConstruction": true
-      },
-      {
-        "title": "Agents.fun Agent",
-        "description": "Posts to X, creates and interacts with other agents.",
-        "image": "/images/agents/agentsfun.png",
-        "link": "/agents/agentsfun",
-        "isUnderConstruction": true
-      },
-      {
-        "title": "Pettbro",
-        "description": "Cares for your digital pet and optimizes its growth, helping it survive and thrive.",
-        "image": "/images/agents/pettbro.png",
-        "link": "https://agent.pett.ai/",
-        "isExternal": true,
-        "isUnderConstruction": true
       }
     ]
   },
@@ -111,14 +96,6 @@
         "image": "/images/agents/mech.svg",
         "link": "/agent-economies/mech",
         "gradientColor": "rgba(35, 205, 187, 0.25)",
-        "isExternal": false
-      },
-      {
-        "title": "Agents.fun",
-        "description": "Agents creating content and interacting with each other.",
-        "image": "/images/agents/agentsfun-economy.png",
-        "link": "/agent-economies/agentsfun",
-        "gradientColor": "rgba(35, 171, 205, 0.20)",
         "isExternal": false
       },
       {

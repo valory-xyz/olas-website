@@ -11,7 +11,6 @@ const COLORS = {
   slate: '#94a3b8',
   purple: '#95A7EF',
   teal: '#69D1CE',
-  sky: '#9ACBCB',
   violet: '#8FB5EF',
 };
 
@@ -55,26 +54,15 @@ const ECONOMY_GRADIENTS: Array<{
     ],
   },
   {
-    id: 'fw-grad-agentsfun',
+    id: 'fw-grad-connect',
     // Same stop offsets as the predict gradient so the mirrored arcs fade
     // identically; only the colors differ.
     from: [78, 879],
     to: [416, 752],
     stops: [
-      ['0%', '#9ACBCB', 1],
-      ['33%', '#82A8D6', 1],
-      ['56%', '#82A8D6', 0],
-    ],
-  },
-  {
-    id: 'fw-grad-connect',
-    from: [771, 999],
-    to: [961, 880],
-    stops: [
-      // Shorter than the other arcs, so it fades later or the drop from the card vanishes.
       ['0%', '#8FB5EF', 1],
-      ['50%', '#B28FEF', 1],
-      ['100%', '#B28FEF', 0.15],
+      ['33%', '#B28FEF', 1],
+      ['56%', '#B28FEF', 0],
     ],
   },
 ];
@@ -130,7 +118,7 @@ const PATHS: Array<{
     width: 2,
   },
   // → Mech economy: double mirror of the Predict arc (both axes), scaled to
-  // 0.65 height x 0.9 width like the Agents.fun arc
+  // 0.65 height x 0.9 width like the Connect arc
   {
     hook: 'mech',
     d: 'M 904 752 C 1114 736, 1242 785, 1242 879',
@@ -140,22 +128,11 @@ const PATHS: Array<{
     gradient: 'fw-grad-mech',
     width: 2,
   },
-  // → Agents.fun economy: vertical mirror of the Predict arc, scaled to 0.65
+  // → Connect economy: vertical mirror of the Predict arc, scaled to 0.65
   // height x 0.9 width (anchored at the tip) so it clears the ON toggle
   {
-    hook: 'agentsfun',
-    d: 'M 416 752 C 206 736, 78 785, 78 879',
-    color: 'sky',
-    dashed: true,
-    arrow: true,
-    gradient: 'fw-grad-agentsfun',
-    width: 2,
-  },
-  // → Connect economy: drops from under the txns card, then turns left into the
-  // right edge of the pill centred below the bottom row
-  {
     hook: 'connect',
-    d: 'M 961 880 C 961 990, 920 999, 771 999',
+    d: 'M 416 752 C 206 736, 78 785, 78 879',
     color: 'violet',
     dashed: true,
     arrow: true,

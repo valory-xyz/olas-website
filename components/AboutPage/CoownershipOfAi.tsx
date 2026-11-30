@@ -29,8 +29,7 @@ export const CoownershipOfAi = () => (
         </p>
         <p>
           Today, Olas&apos; AI Agents serve <Link href="/#agent-economies">diverse use cases</Link>{' '}
-          - from prediction markets and asset management to influencer agents - autonomously
-          creating valuable outcomes.
+          - from prediction markets to asset management - autonomously creating valuable outcomes.
         </p>
         <p>
           The utility token <Link href="/olas-token">OLAS</Link> provides access to the platform’s
