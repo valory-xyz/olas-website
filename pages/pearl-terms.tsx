@@ -256,11 +256,11 @@ const PearlTerms = () => {
                 As above, Pearl enables users to use various Agents where the open-source code was
                 provided by Valory or another Third-Party and the Agents run locally on users&apos;
                 own devices. Agents in Pearl currently available to create and maintain (“Available
-                Agents”) include: Connect and Polystrat. Agents that are still maintained but no
-                longer actively developed, and that may be retired in future (“Legacy Agents”),
-                include Basius, Omenstrat and Optimus. Agents that can no longer be run, but whose
-                funds you can still withdraw (“Retired Agents”), include Agents.fun, Pettbro and
-                Modius. Agents pay for services they request from Mechs (
+                Agents”) include: Connect and Polystrat. Agents that you can still create and that
+                are maintained, but that are no longer actively developed and may be retired in
+                future (“Legacy Agents”), include Basius, Omenstrat and Optimus. Agents that can no
+                longer be run, but whose funds you can still withdraw (“Retired Agents”), include
+                Agents.fun, Pettbro and Modius. Agents pay for services they request from Mechs (
                 <Link href="#section-2">Section 2</Link>), including the Olas Protocol fee, from
                 their own wallet. Some Agents let you chat with them, for example to ask about their
                 activity or to set a daily activity target; AI interprets your messages and may
