@@ -174,6 +174,16 @@ const OptimusAgent = () => (
           ))}
         </ul>
       </div>
+      <div className="flex flex-wrap gap-4">
+        <Button variant="default" size="default" className="max-md:grow w-fit">
+          <SubsiteLink
+            href={`${PEARL_YOU_URL_WITH_UTM_SOURCE}&utm_campaign=optimus&utm_content=optimus-button`}
+            isInButton
+          >
+            Run via Pearl
+          </SubsiteLink>
+        </Button>
+      </div>
     </div>
   </div>
 );
