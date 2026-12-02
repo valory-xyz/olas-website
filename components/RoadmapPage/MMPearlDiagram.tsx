@@ -2,7 +2,7 @@ import { PEARL_YOU_URL_WITH_UTM_SOURCE } from 'common-util/constants';
 import { SubsiteLink } from 'components/ui/typography';
 import Image from 'next/image';
 import Link from 'next/link';
-import { OlasToken } from './OlasToken';
+import { OlasToken, OlasTokenCard } from './OlasToken';
 
 const InfoBlock = ({ imgSrc, title, className, children }) => (
   <div className={`flex flex-col max-sm:place-items-center lg:max-w-[250px] ${className}`}>
@@ -20,10 +20,16 @@ const InfoBlock = ({ imgSrc, title, className, children }) => (
 
 export const MMPearlDiagram = () => (
   <div className="mt-12">
-    <div className="max-md:hidden lg:hidden mb-12 bg-[url('/images/roadmap-page/roadmap.webp')] bg-cover bg-center h-[500px]">
-      <div className="translate-y-[300px]">
-        <OlasToken />
+    {/* Tablet: the image sits above the text columns, with the card under it. */}
+    <div className="max-md:hidden lg:hidden mb-12 flex flex-col items-center gap-6">
+      <div className="roadmap-art-inline roadmap-bg">
+        <div className="roadmap-ring-centre">
+          <div className="absolute -top-[39px] left-0 -translate-x-1/2 w-max">
+            <OlasToken cardClassName="hidden" />
+          </div>
+        </div>
       </div>
+      <OlasTokenCard />
     </div>
     <div className="max-w-[1320px] max-xl:gap-12 w-full mx-auto flex max-md:flex-col flex-row justify-between mb-12 max-sm:px-6">
       <InfoBlock
@@ -52,8 +58,14 @@ export const MMPearlDiagram = () => (
         </p>
       </InfoBlock>
 
-      <div className="max-lg:hidden absolute z-20 w-fit h-fit -bottom-28 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-        <OlasToken />
+      {/* Same box as the roadmap image, so the token's logo sits on the centre of its rings. */}
+      <div className="max-lg:hidden roadmap-art z-20 pointer-events-none">
+        <div className="roadmap-ring-centre">
+          <div className="absolute -top-[39px] left-0 -translate-x-1/2 w-max pointer-events-auto">
+            {/* Below 1280px the card would cover the bottom labels; index.tsx puts it under the image. */}
+            <OlasToken cardClassName="max-xl:hidden" />
+          </div>
+        </div>
       </div>
 
       <InfoBlock

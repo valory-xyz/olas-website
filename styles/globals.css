@@ -136,16 +136,45 @@ video {
   z-index: 0;
 }
 
-.roadmap-bg {
-  background-image: url('/images/roadmap-page/roadmap.webp');
-  background-repeat: no-repeat;
-  background-position: bottom center;
-  background-size: contain;
+/* The box the roadmap image is drawn in. The OLAS Token on top of it uses the same box, so
+   the token can be placed on the centre of the image's rings (see .roadmap-ring-centre). */
+.roadmap-art {
   position: absolute;
   bottom: -15%;
   left: -5%;
   width: 110%;
   height: 100%;
+  container-type: inline-size;
+}
+
+/* The rings' centre is at 50% across the image and 390 / 1101 of its height above its bottom
+   edge. The image is contained and anchored to the bottom of .roadmap-art, so its height is the
+   smaller of the box height and 2425 / 3840 of the box width. */
+.roadmap-ring-centre {
+  position: absolute;
+  left: 50%;
+  /* Fallback for browsers without container query units: right whenever the box height limits the image. */
+  bottom: 35.42%;
+  bottom: min(35.42%, 22.37cqw);
+  width: 0;
+  height: 0;
+}
+
+/* Tablet: the image is in the page flow above the text columns, at its own aspect ratio. It is as
+   wide as .roadmap-art; only the empty edges of its gradient reach past the text. */
+.roadmap-art-inline {
+  position: relative;
+  width: 110%;
+  margin-inline: -5%;
+  aspect-ratio: 3840 / 2425;
+  container-type: inline-size;
+}
+
+.roadmap-bg {
+  background-image: url('/images/roadmap-page/roadmap.webp');
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  background-size: contain;
   pointer-events: none;
   z-index: 0;
 }
