@@ -89,8 +89,8 @@ const BasiusAgent = () => (
       <h2 className={SUB_HEADER_LG_CLASS}>Basius agent</h2>
       <p>
         Basius is a personal DeFAI agent that autonomously manages your portfolio on Base. It
-        gathers market data, selects optimal trading algorithms, and executes trades seamlessly on
-        Base mainnet — delivering intelligent, hands-free asset management.
+        gathers market data, selects trading strategies, and executes trades seamlessly on Base
+        mainnet — delivering intelligent, hands-free asset management.
       </p>
       <div className="text-xl font-semibold">Key features</div>
       <div>
@@ -130,7 +130,7 @@ const ModiusAgent = () => (
       <h2 className={SUB_HEADER_LG_CLASS}>Modius agent</h2>
       <p>
         Modius is a personal DeFAI agent that autonomously manages your portfolio with cutting-edge
-        strategies. It gathers market data, selects optimal trading algorithms, and executes trades
+        strategies. It gathers market data, selects trading strategies, and executes trades
         seamlessly on Mode mainnet — delivering intelligent, hands-free asset management.
       </p>
       <div className="text-xl font-semibold">Key features</div>
