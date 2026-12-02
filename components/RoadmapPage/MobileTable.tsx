@@ -11,7 +11,7 @@ const TableCell = ({ children, column, showCheckmark = false }: TableCellProps) 
   const colorClass = column === 'pearl' ? 'roadmap-cell-pearl' : 'roadmap-cell-marketplace';
   return (
     <td className={`border border-slate-300 p-3 ${colorClass}`}>
-      {showCheckmark && <CheckCheck className="inline mr-2" />}
+      {showCheckmark && children && <CheckCheck className="inline mr-2" />}
       {children}
     </td>
   );
@@ -56,58 +56,56 @@ const roadmapData: RoadmapItem[] = [
   },
   {
     type: 'row',
-    pearl: 'Human-like Utility',
+    pearl: 'Web2 UX',
     marketplace: 'x402',
     showCheckmark: true,
   },
   {
     type: 'row',
-    pearl: 'Web2 UX',
+    pearl: 'Pearl Connect for your coding agent',
     marketplace: 'Simplified Onboarding',
     showCheckmark: true,
   },
   {
     type: 'row',
-    pearl: 'More Agents',
-    marketplace: 'Seamless Data Storage',
-    showCheckmark: true,
-  },
-  {
-    type: 'row',
-    pearl: 'Multiple AI Agents',
-    marketplace: 'ERC-8004',
+    pearl: 'olas-ocb-agent (beta)',
+    marketplace: 'Data Storage',
     showCheckmark: true,
   },
   {
     type: 'row',
     pearl: 'Open-source',
-    marketplace: 'Hire Mech Agents',
+    marketplace: 'ERC-8004',
     showCheckmark: true,
   },
   {
     type: 'row',
     pearl: 'No-code Experience',
-    marketplace: '',
+    marketplace: 'Hire Mech Agents',
+    showCheckmark: true,
+  },
+  {
+    type: 'row',
+    pearl: '',
+    marketplace: 'Dynamic Fees',
     showCheckmark: true,
   },
   { type: 'section', label: 'Short-Term', className: 'pt-10' },
-  { type: 'row', pearl: 'Even More Agents', marketplace: 'Dynamic Fees' },
-  {
-    type: 'row',
-    pearl: 'State-of-the-art UX',
-    marketplace: 'Native x402',
-  },
+  { type: 'row', pearl: 'New skills for olas-ocb-agent', marketplace: 'Native x402' },
+  { type: 'row', pearl: 'Fine-tuned open models for onchain work', marketplace: '' },
+  { type: 'row', pearl: 'Fiat on-ramping', marketplace: '' },
+  { type: 'row', pearl: 'State-of-the-art UX', marketplace: '' },
   { type: 'section', label: 'Mid-Term', className: 'pt-10' },
   {
     type: 'row',
-    pearl: 'Cutting-edge Utility',
+    pearl: 'One agent for your onchain tasks',
     marketplace: 'Access any Service with just a Signature',
   },
   { type: 'row', pearl: ' ', marketplace: 'MCP' },
 ];
 
 export const MobileTable = () => (
-  <div className="md:hidden w-full h-[1420px] border border-t-1.5 mobile-roadmap-container relative">
+  <div className="md:hidden w-full min-h-[1420px] border border-t-1.5 mobile-roadmap-container relative">
     <table className="table-fixed w-full border border-slate-300 mobile-roadmap-table">
       <thead className="bg-slate-100 text-center text-lg text-black">
         <tr>

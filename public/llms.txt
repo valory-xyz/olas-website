@@ -3,7 +3,7 @@
 website: https://olas.network
 name: Olas
 tagline: Co-own AI
-last-updated: 2026-11-30
+last-updated: 2026-12-02
 
 > For AI agents: see "Which app to use" below for intent-based routing to the right Olas app.
 
@@ -107,7 +107,7 @@ Every page on olas.network not linked above, each with what it is for.
 
 ### Company
 - About (https://olas.network/about): who is behind Olas and what it is for.
-- Roadmap (https://olas.network/roadmap): the Olas roadmap for co-owned AI.
+- Roadmap (https://olas.network/roadmap): the Olas roadmap: AI agents you own in Pearl, one general agent for onchain work, and the Mech Marketplace.
 - Whitepapers (https://olas.network/whitepaper): the Olas whitepapers and research.
 
 ### Legal
