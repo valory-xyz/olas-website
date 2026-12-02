@@ -24,27 +24,29 @@
         "title": "Omenstrat",
         "description": "Trades on prediction markets.",
         "image": "/images/agents/omenstrat.png",
-        "link": "/agents/omenstrat"
+        "link": "/agents/omenstrat",
+        "isLegacy": true
       },
       {
         "title": "Basius",
         "description": "Intelligently manages your DeFi assets on Base.",
         "image": "/images/agents/basius.png",
-        "link": "/agents/babydegen#basius-agent"
+        "link": "/agents/babydegen#basius-agent",
+        "isLegacy": true
       },
       {
         "title": "BabyDegen",
         "description": "Trades autonomously in DeFi.",
         "image": "/images/agents/babydegen-icon.svg",
         "link": "/agents/babydegen",
-        "isUnderConstruction": true
+        "isLegacy": true
       },
       {
         "title": "Optimus Agent",
-        "description": "Intelligently manages your DeFi assets across the Superchain.",
+        "description": "Intelligently manages your DeFi assets on Optimism.",
         "image": "/images/agents/optimus-agent.png",
         "link": "/agents/babydegen#optimus-agent",
-        "isUnderConstruction": true
+        "isLegacy": true
       }
     ]
   },
