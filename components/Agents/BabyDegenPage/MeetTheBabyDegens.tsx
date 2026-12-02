@@ -1,6 +1,7 @@
 import { SECTION_BOX_CLASS, SUB_HEADER_LG_CLASS } from 'common-util/classes';
 import { PEARL_YOU_URL_WITH_UTM_SOURCE } from 'common-util/constants';
 import SectionWrapper from 'components/Layout/SectionWrapper';
+import { StatusTag } from 'components/StatusTag';
 import { Button } from 'components/ui/button';
 import { H2, SubsiteLink } from 'components/ui/typography';
 import Image from 'next/image';
@@ -81,15 +82,15 @@ const BasiusAgent = () => (
         alt="basius agent"
         width={190}
         height={190}
-        className="mt-4"
       />
     </div>
     <div className="flex flex-col gap-4">
+      <StatusTag status="legacy" />
       <h2 className={SUB_HEADER_LG_CLASS}>Basius agent</h2>
       <p>
         Basius is a personal DeFAI agent that autonomously manages your portfolio on Base. It
-        gathers market data, selects optimal trading algorithms, and executes trades seamlessly on
-        Base mainnet — delivering intelligent, hands-free asset management.
+        gathers market data, selects trading strategies, and executes trades seamlessly on Base
+        mainnet — delivering intelligent, hands-free asset management.
       </p>
       <div className="text-xl font-semibold">Key features</div>
       <div>
@@ -122,19 +123,14 @@ const ModiusAgent = () => (
       alt="modius agent"
       width={250}
       height={300}
-      className="mb-auto"
+      className="mb-auto md:-mt-[5px]"
     />
     <div className="flex flex-col gap-4">
-      <Image
-        src="/images/under-construction.svg"
-        alt="Under Construction"
-        width={186}
-        height={32}
-      />
+      <StatusTag status="deprecated" />
       <h2 className={SUB_HEADER_LG_CLASS}>Modius agent</h2>
       <p>
         Modius is a personal DeFAI agent that autonomously manages your portfolio with cutting-edge
-        strategies. It gathers market data, selects optimal trading algorithms, and executes trades
+        strategies. It gathers market data, selects trading strategies, and executes trades
         seamlessly on Mode mainnet — delivering intelligent, hands-free asset management.
       </p>
       <div className="text-xl font-semibold">Key features</div>
@@ -158,22 +154,14 @@ const OptimusAgent = () => (
       alt="optimus agent"
       width={250}
       height={300}
-      className="mb-auto"
+      className="mb-auto md:-mt-[5px]"
     />
     <div className="flex flex-col gap-4">
-      <Image
-        src="/images/under-construction.svg"
-        alt="Under Construction"
-        width={186}
-        height={32}
-      />
+      <StatusTag status="legacy" />
       <h2 className={SUB_HEADER_LG_CLASS}>Optimus agent</h2>
       <p>
-        The Optimus Agent is an autonomous AI agent that streamlines your DeFi experience by
-        intelligently managing your assets on specific blockchain platforms. Initially focused on
-        select DeFi protocols on Mode, Optimism Mainnet and Base, it offers a targeted approach to
-        maximizing returns within these ecosystems. Looking ahead, it will expand to support any
-        protocol that wishes to integrate.
+        Optimus is a personal DeFAI agent that autonomously manages your portfolio on Optimism. It
+        gathers market data, selects trading strategies, and executes trades on Optimism mainnet.
       </p>
       <div className="text-xl font-semibold">Key features</div>
       <div>
@@ -184,6 +172,16 @@ const OptimusAgent = () => (
             </li>
           ))}
         </ul>
+      </div>
+      <div className="flex flex-wrap gap-4">
+        <Button variant="default" size="default" className="max-md:grow w-fit">
+          <SubsiteLink
+            href={`${PEARL_YOU_URL_WITH_UTM_SOURCE}&utm_campaign=optimus&utm_content=optimus-button`}
+            isInButton
+          >
+            Run via Pearl
+          </SubsiteLink>
+        </Button>
       </div>
     </div>
   </div>
@@ -206,8 +204,8 @@ export const MeetTheBabyDegens = () => (
     </div>
     <BasiusAgent />
     <hr />
-    <ModiusAgent />
-    <hr />
     <OptimusAgent />
+    <hr />
+    <ModiusAgent />
   </SectionWrapper>
 );

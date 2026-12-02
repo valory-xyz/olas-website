@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 
 import { OPERATE_URL } from 'common-util/constants';
 import SectionWrapper from 'components/Layout/SectionWrapper';
+import { StatusTag } from 'components/StatusTag';
 import { Button } from 'components/ui/button';
 import { Card } from 'components/ui/card';
 import { Popover } from 'components/ui/popover';
@@ -118,7 +119,7 @@ const buildAprItems = (metrics, sourceUrl, status) => {
 };
 
 const BabydegenEconomyCard = ({
-  isUnderConstruction = false,
+  statusTag = null,
   metrics,
   status,
   sourceUrl = '/data#babydegen-metrics',
@@ -139,14 +140,7 @@ const BabydegenEconomyCard = ({
           {image && <Image alt={title} src={image} width={32} height={32} />}
           <span className="text-lg font-semibold">{title}</span>
         </div>
-        {isUnderConstruction && (
-          <Image
-            src="/images/under-construction.svg"
-            alt="Under Construction"
-            width={163}
-            height={28}
-          />
-        )}
+        {statusTag && <StatusTag status={statusTag} size="small" />}
       </div>
       <div className="grid sm:grid-cols-3 gap-6">
         {data.map((item) => (
@@ -176,6 +170,7 @@ const ECONOMIES = [
     title: 'Basius Agent Economy',
     image: '/images/babydegen-econ-page/basius.png',
     economyName: 'the Basius agent economy',
+    statusTag: 'legacy' as const,
   },
   {
     key: 'optimus',
@@ -183,7 +178,7 @@ const ECONOMIES = [
     title: 'Optimus Agent Economy',
     image: '/images/babydegen-econ-page/optimus.png',
     economyName: 'the Optimus agent economy',
-    isUnderConstruction: true,
+    statusTag: 'legacy' as const,
   },
   {
     key: 'modius',
@@ -191,7 +186,7 @@ const ECONOMIES = [
     title: 'Modius Agent Economy',
     image: '/images/babydegen-econ-page/modius.png',
     economyName: 'the Modius agent economy',
-    isUnderConstruction: true,
+    statusTag: 'deprecated' as const,
   },
 ];
 
@@ -308,10 +303,10 @@ export const BabydegenMetrics = ({ metrics, snapshotTimestamp = null }) => {
         </p>
 
         {ECONOMIES.filter(({ key }) => key === activeTab).map(
-          ({ key, title, image, economyName, isUnderConstruction }) => (
+          ({ key, title, image, economyName, statusTag }) => (
             <BabydegenEconomyCard
               key={key}
-              isUnderConstruction={isUnderConstruction}
+              statusTag={statusTag}
               title={title}
               image={image}
               metrics={metrics?.[key]?.value}
