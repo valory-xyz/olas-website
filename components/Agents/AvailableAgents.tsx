@@ -1,6 +1,7 @@
 import { SECTION_BOX_CLASS } from 'common-util/classes';
 import SectionWrapper from 'components/Layout/SectionWrapper';
 import SectionHeading from 'components/SectionHeading';
+import { StatusTag } from 'components/StatusTag';
 import { Button } from 'components/ui/button';
 import { Card } from 'components/ui/card';
 import useCases from 'data/useCases.json';
@@ -42,14 +43,7 @@ export const AvailableAgents = () => {
                       <span className="inline-flex place-items-center gap-1">
                         {agent.title} <ArrowUpRightIcon size={18} />
                       </span>
-                      {agent.isUnderConstruction && (
-                        <Image
-                          src="/images/under-construction.svg"
-                          alt="Under Construction"
-                          width={140}
-                          height={24}
-                        />
-                      )}
+                      {agent.isLegacy && <StatusTag status="legacy" size="small" />}
                     </div>
                     <p className="text-slate-600">{agent.description}</p>
                   </div>
@@ -68,14 +62,7 @@ export const AvailableAgents = () => {
                   <div className="flex flex-col w-full">
                     <div className="text-lg font-semibold inline-flex flex-wrap place-items-center gap-x-2 gap-y-1 w-full justify-between mb-1">
                       <span>{agent.title}</span>
-                      {agent.isUnderConstruction && (
-                        <Image
-                          src="/images/under-construction.svg"
-                          alt="Under Construction"
-                          width={140}
-                          height={24}
-                        />
-                      )}
+                      {agent.isLegacy && <StatusTag status="legacy" size="small" />}
                     </div>
                     <p className="text-slate-600">{agent.description}</p>
                   </div>

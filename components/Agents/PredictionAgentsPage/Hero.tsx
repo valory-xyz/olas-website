@@ -1,6 +1,7 @@
 import Image from 'next/image';
 
 import { HeroSection } from 'components/HeroSection';
+import { StatusTag } from 'components/StatusTag';
 import { Button } from 'components/ui/button';
 
 const HeroImage = () => (
@@ -24,5 +25,6 @@ export const Hero = () => (
     pageName="OMENSTRAT"
     title="Trade in Prediction Markets — Without Lifting a Finger"
     PrimaryButton={Explore}
+    statusTag={<StatusTag status="legacy" className="mb-4" />}
   />
 );

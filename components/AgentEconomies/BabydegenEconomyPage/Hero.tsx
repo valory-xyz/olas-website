@@ -2,6 +2,7 @@ import Image from 'next/image';
 
 import { PEARL_YOU_URL_WITH_UTM_SOURCE } from 'common-util/constants';
 import { HeroSection } from 'components/HeroSection';
+import { StatusTag } from 'components/StatusTag';
 import { Button } from 'components/ui/button';
 import { SubsiteLink } from 'components/ui/typography';
 import Link from 'next/link';
@@ -27,16 +28,6 @@ const LearnHowItWorks = () => (
   </Button>
 );
 
-const UnderConstructionTag = (
-  <Image
-    src="/images/under-construction.svg"
-    alt="Under Construction"
-    width={186}
-    height={32}
-    className="mb-4"
-  />
-);
-
 export const Hero = () => (
   <HeroSection
     HeroImage={HeroImage}
@@ -47,5 +38,6 @@ export const Hero = () => (
           24/7 without human input."
     PrimaryButton={RunAnAgent}
     SecondaryButton={LearnHowItWorks}
+    statusTag={<StatusTag status="legacy" className="mb-4" />}
   />
 );

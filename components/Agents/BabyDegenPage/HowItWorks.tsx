@@ -41,11 +41,8 @@ const howItWorksSteps = [
     description: (
       <>
         Based on its accumulated experience and the real-time market data, BabyDegen decides whether
-        to buy, sell, or hold specific assets. All trading activities are carried out on{' '}
-        <ExternalLink href="https://jup.ag/" target="_blank" rel="noreferrer">
-          Jupiter Exchange
-        </ExternalLink>{' '}
-        on Solana.
+        to buy, sell, or hold specific assets. Basius trades on Base and Optimus trades on Optimism.
+        Both use decentralized exchanges and lending markets.
       </>
     ),
     image: {
@@ -94,8 +91,6 @@ export const HowItWorks = () => (
             </ol>
           </div>
         </div>
-
-        <div className="text-slate-500">BabyDegen is currently in closed Alpha</div>
       </div>
     </div>
   </SectionWrapper>
