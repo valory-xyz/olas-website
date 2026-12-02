@@ -207,6 +207,7 @@
     "iconFilename": "modius-agent.png",
     "demo": false,
     "deprecated": true,
+    "retiredPearlAgent": true,
     "removePage": true,
     "builder": "Valory",
     "path": "/agents/babydegen#modius-agent"
@@ -224,6 +225,7 @@
     "iconFilename": "agentsfun.svg",
     "demo": false,
     "deprecated": true,
+    "retiredPearlAgent": true,
     "builder": "Valory",
     "path": "/agents/agentsfun"
   },

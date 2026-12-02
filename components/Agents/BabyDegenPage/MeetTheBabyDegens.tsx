@@ -126,7 +126,7 @@ const ModiusAgent = () => (
       className="mb-auto md:-mt-[5px]"
     />
     <div className="flex flex-col gap-4">
-      <StatusTag status="deprecated" />
+      <StatusTag status="retired" />
       <h2 className={SUB_HEADER_LG_CLASS}>Modius agent</h2>
       <p>
         Modius is a personal DeFAI agent that autonomously manages your portfolio with cutting-edge
