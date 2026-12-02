@@ -32,23 +32,23 @@ export const MMPearlDiagram = () => (
         className="md:max-xl:ml-12"
       >
         <p className="mb-3">
+          Onchain work takes many steps, and one wrong step can cost you.{' '}
           <SubsiteLink
             href={`${PEARL_YOU_URL_WITH_UTM_SOURCE}&utm_campaign=roadmap&utm_content=roadmap-link`}
           >
             Pearl
           </SubsiteLink>{' '}
-          today is a world of AI agents owned by you — in one app store — with a simplified UX,
-          human-like utility, and a no-code, open-source experience.
+          gives you an AI agent you own to handle them, within the limits you set. Pearl Connect
+          gives your own coding agent a wallet, and olas-ocb-agent, in beta, is one agent for many
+          onchain tasks.
         </p>
         <p className="mb-3">
-          Pearl’s non-custodial core and convenient Web2 UX bring seamless onboarding via fiat
-          on-ramping, a clean interface that feels personally tailored, and ongoing security
-          enhancements. From here, Pearl will continue evolving toward state-of-the-art UX and an
-          even wider range of specialized agents, all composable and offered within the app store.
+          Next, the aim is for olas-ocb-agent to learn more skills, run on open models tuned for
+          onchain work, and let you start with fiat.
         </p>
         <p className="max-sm:mb-12">
-          Looking ahead, Pearl will expand its deeper, cutting-edge utility — broadening what our
-          agents can do for users while keeping the experience accessible.
+          Looking ahead, the aim is for Pearl to be your onchain agent: you ask in simple words, and
+          you stay in control of your funds.
         </p>
       </InfoBlock>
 
@@ -70,13 +70,13 @@ export const MMPearlDiagram = () => (
         </p>
         <p className="mb-3">
           Support for ERC-8004: Trustless Agents and x402 helps agents access low-latency off-chain
-          services, including services outside the Olas ecosystem. Next up, native x402 support and
-          dynamic fees further streamline those exchanges and expand composability.
+          services, including services outside the Olas ecosystem. Next up, native x402 support
+          further streamlines those exchanges and expands composability.
         </p>
         <p>
-          Mid-term, any agent will be able to access on-chain or off-chain capabilities with a
-          single signature, supported by MCP integration and other tooling that keeps the bazaar
-          open to all.
+          Mid-term, the Marketplace is designed to let any agent access on-chain or off-chain
+          capabilities with a single signature, supported by MCP integration and other tooling that
+          keeps the bazaar open to all.
         </p>
       </InfoBlock>
     </div>

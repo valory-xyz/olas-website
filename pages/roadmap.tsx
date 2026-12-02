@@ -6,7 +6,7 @@ const RoadmapPage = () => (
   <PageWrapper>
     <Meta
       pageTitle="Roadmap"
-      description="Explore the Olas roadmap for co-owned AI. Discover how Olas combines crypto ownership, AI models, and open source software to create autonomous agent economies."
+      description="Explore the Olas roadmap: AI agents you own in Pearl, one general agent for onchain work, and the Mech Marketplace where agents hire agents."
     />
     <Roadmap />
   </PageWrapper>
