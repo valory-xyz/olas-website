@@ -3,14 +3,15 @@ import SectionWrapper from 'components/Layout/SectionWrapper';
 import { Tag } from 'components/ui/tag';
 import { MMPearlDiagram } from './MMPearlDiagram';
 import { MobileTable } from './MobileTable';
+import { OlasTokenCard } from './OlasToken';
 
 export const Roadmap = () => (
   <SectionWrapper
-    customClasses={`${SECTION_BOX_CLASS} max-sm:px-0 relative overflow-hidden md:border md:border-b-1.5`}
+    customClasses={`${SECTION_BOX_CLASS} lg:pb-12 xl:pb-[13.75rem] max-sm:px-0 relative overflow-hidden md:border md:border-b-1.5`}
   >
     <div className="flex flex-col mx-auto relative">
       <div className="max-lg:hidden">
-        <div className="roadmap-bg" aria-hidden="true" />
+        <div className="roadmap-art roadmap-bg" aria-hidden="true" />
       </div>
       <div className="relative z-10 w-full">
         <h1 className="text-3xl lg:text-[40px] mb-12 text-gray-700 font-semibold text-center">
@@ -48,6 +49,11 @@ export const Roadmap = () => (
         <MMPearlDiagram />
         <MobileTable />
       </div>
+    </div>
+    {/* 1024-1279px: the token's card sits under the image, clear of the image's bottom labels. It is
+        in the page flow, so the section grows with it and never cuts it off. */}
+    <div className="hidden lg:flex xl:hidden relative z-10 justify-center mt-[13rem]">
+      <OlasTokenCard />
     </div>
   </SectionWrapper>
 );

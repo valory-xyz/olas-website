@@ -11,7 +11,7 @@ const TableCell = ({ children, column, showCheckmark = false }: TableCellProps) 
   const colorClass = column === 'pearl' ? 'roadmap-cell-pearl' : 'roadmap-cell-marketplace';
   return (
     <td className={`border border-slate-300 p-3 ${colorClass}`}>
-      {showCheckmark && <CheckCheck className="inline mr-2" />}
+      {showCheckmark && children && <CheckCheck className="inline mr-2" />}
       {children}
     </td>
   );
@@ -105,7 +105,7 @@ const roadmapData: RoadmapItem[] = [
 ];
 
 export const MobileTable = () => (
-  <div className="md:hidden w-full h-[1420px] border border-t-1.5 mobile-roadmap-container relative">
+  <div className="md:hidden w-full min-h-[1420px] border border-t-1.5 mobile-roadmap-container relative">
     <table className="table-fixed w-full border border-slate-300 mobile-roadmap-table">
       <thead className="bg-slate-100 text-center text-lg text-black">
         <tr>
