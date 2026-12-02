@@ -161,8 +161,7 @@ const OptimusAgent = () => (
       <h2 className={SUB_HEADER_LG_CLASS}>Optimus agent</h2>
       <p>
         Optimus is a personal DeFAI agent that autonomously manages your portfolio on Optimism. It
-        gathers market data, selects optimal trading algorithms, and executes trades on Optimism
-        mainnet.
+        gathers market data, selects trading strategies, and executes trades on Optimism mainnet.
       </p>
       <div className="text-xl font-semibold">Key features</div>
       <div>

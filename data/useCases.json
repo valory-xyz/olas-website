@@ -43,7 +43,7 @@
       },
       {
         "title": "Optimus Agent",
-        "description": "Intelligently manages your DeFi assets across the Superchain.",
+        "description": "Intelligently manages your DeFi assets on Optimism.",
         "image": "/images/agents/optimus-agent.png",
         "link": "/agents/babydegen#optimus-agent",
         "isLegacy": true
