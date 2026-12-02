@@ -50,11 +50,11 @@ export const MMPearlDiagram = () => (
         </p>
         <p className="mb-3">
           Next, the aim is for olas-ocb-agent to learn more skills, run on open models tuned for
-          onchain work, and let you start with fiat.
+          onchain work, and let you fund your agent with fiat.
         </p>
         <p className="max-sm:mb-12">
-          Looking ahead, the aim is for Pearl to be your onchain agent: you ask in simple words, and
-          you stay in control of your funds.
+          Looking ahead, the aim is for Pearl to be your onchain agent for all needs: you ask in
+          simple words, and you stay in control of your funds.
         </p>
       </InfoBlock>
 
