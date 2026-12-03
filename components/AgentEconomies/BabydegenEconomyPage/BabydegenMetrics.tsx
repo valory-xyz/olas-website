@@ -186,7 +186,7 @@ const ECONOMIES = [
     title: 'Modius Agent Economy',
     image: '/images/babydegen-econ-page/modius.png',
     economyName: 'the Modius agent economy',
-    statusTag: 'deprecated' as const,
+    statusTag: 'retired' as const,
   },
 ];
 

@@ -14,6 +14,12 @@ const STATUS_TAGS = {
     default: { src: '/images/agents/legacy-tag.svg', width: 79, height: 35 },
     small: { src: '/images/agents/legacy-tag-small.svg', width: 67, height: 26 },
   },
+  retired: {
+    alt: 'Retired',
+    hint: null,
+    default: { src: '/images/agents/retired-tag.svg', width: 80, height: 35 },
+    small: { src: '/images/agents/retired-tag-small.svg', width: 67, height: 26 },
+  },
   deprecated: {
     alt: 'Deprecated',
     hint: null,

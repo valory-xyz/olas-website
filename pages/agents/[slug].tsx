@@ -1,6 +1,7 @@
 import PageWrapper from 'components/Layout/PageWrapper';
 import SectionWrapper from 'components/Layout/SectionWrapper';
 import Meta from 'components/Meta';
+import { StatusTag } from 'components/StatusTag';
 import { Spinner } from 'components/Spinner';
 import { Badge } from 'components/ui/badge';
 import { Button } from 'components/ui/button';
@@ -34,11 +35,8 @@ const ServiceDetail = ({ service }) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 justify-between max-w-5xl mx-auto">
           <div className="flex flex-col justify-center">
             {service.deprecated && (
-              <Image
-                src="/images/agents/deprecated-tag.svg"
-                alt="deprecated"
-                width={113}
-                height={32}
+              <StatusTag
+                status={service.retiredPearlAgent ? 'retired' : 'deprecated'}
                 className="mb-4"
               />
             )}
