@@ -36,10 +36,10 @@ export const ConnectMetricsInfo = () => (
 
     <div className="space-y-6 mt-4">
       <p>
-        Every Connect agent is an Olas service registered under agent ID {CONNECT_AGENT_ID}, on
-        Gnosis, Polygon or Robinhood Chain. Its service Safe is its on-chain identity: it executes
-        the agent&apos;s transactions and sends its Olas Marketplace requests. The Connect economy
-        page shows four values, each summed across the three chains:
+        Every Connect agent is an Olas service registered under agent ID {CONNECT_AGENT_ID}. Its
+        service Safe is its on-chain identity: it executes the agent&apos;s transactions and sends
+        its Olas Marketplace requests. The Connect economy page shows four values, each summed
+        across Gnosis, Polygon and Robinhood Chain:
       </p>
       <ul className="list-disc list-inside space-y-2">
         <li>

@@ -29,7 +29,8 @@ export const HowConnectEconomyWorks = () => {
           <h2 className={SECTION_H2_CLASS}>How Connect works</h2>
           <p className="text-lg leading-6 text-slate-600">
             Three parts work together: coding agents can reason, Connect gives them crypto wallets,
-            and the Olas Marketplace lets them hire other AI agents.
+            and the Olas Marketplace lets them hire other AI agents. Connect operates on Gnosis,
+            Polygon, Robinhood Chain, Ethereum, Celo, Arbitrum, Optimism and Base.
           </p>
         </div>
         <div className="rounded-2xl bg-[#F3F5F9]">
@@ -37,7 +38,7 @@ export const HowConnectEconomyWorks = () => {
             ref={svgRef}
             viewBox="0 0 1120 680"
             role="img"
-            aria-label="Your coding agent runs Connect agents on Gnosis, Polygon and Robinhood Chain; each agent requests AI services on the Olas Marketplace and acts on its chain. Many people's agents share the same Marketplace and chains."
+            aria-label="For example, your coding agent runs Connect agents on Gnosis, Polygon and Robinhood Chain; each agent requests AI services on the Olas Marketplace and acts on its chain. Many people's agents share the same Marketplace and chains."
             className="block w-full h-auto font-sans transition-opacity duration-[180ms]"
           />
         </div>
