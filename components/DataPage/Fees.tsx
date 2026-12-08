@@ -89,6 +89,27 @@ export const FeesInfo = () => {
           Squid links (OpenReader dialect): <IndexerLinks urls={MECH_FEES_SQUID_URLS} />
         </p>
         <CodeSnippet>{mechFeesDrainTotalsSquidQuery}</CodeSnippet>
+        <h3 className={`${TEXT_MEDIUM_CLASS} font-bold`}>OLAS burned</h3>
+        <p>
+          Tracks the amount of OLAS burned by the protocol&apos;s Burner contract on Ethereum. The
+          contract burns the OLAS it holds and emits a <code>Burned</code> event for each burn. The
+          &quot;OLAS burned&quot; figure on the homepage is the total OLAS in these events, read
+          from an Ethereum node and rounded down to whole tokens. Counting starts from the first
+          burn on 8 December 2026, and each refresh adds the burns in newly finalized blocks. Only
+          burns executed by the Burner contract are counted, so OLAS burned by other means, such as
+          the unvested OLAS burned through governance proposals, is not part of this figure. When a
+          refresh cannot read all blocks up to the newest finalized block, the figure may be behind
+          and is marked as such. The events can be checked with the link below.
+        </p>
+        <h3 className={`${TEXT_MEDIUM_CLASS} font-bold`}>
+          Verify burns (Burner contract on Ethereum):
+        </h3>
+        <div className="flex flex-wrap gap-3">
+          <Verify
+            url="https://etherscan.io/address/0x51eb65012ca5cEB07320c497F4151aC207FEa4E0#events"
+            text="Ethereum (Burner)"
+          />
+        </div>
       </div>
     </SectionWrapper>
   );

@@ -41,6 +41,12 @@ type UsersCardProps = {
   olasStakedStatus?: MetricStatus;
 };
 
+type OlasBurnedCardProps = {
+  /** Whole OLAS with separators, from `formatOlasBurnedWei`. */
+  olasBurned?: string;
+  olasBurnedStatus?: MetricStatus;
+};
+
 type DailyActiveAgentsCardProps = {
   dailyActiveAgents?: string;
   dailyActiveAgentsStatus?: MetricStatus;
@@ -269,14 +275,20 @@ export const UsersCard = ({
   />
 );
 
-export const OlasBurnedCard = () => (
+export const OlasBurnedCard = ({ olasBurned, olasBurnedStatus }: OlasBurnedCardProps) => (
   <ActivityCard
     icon="olas-burned.png"
     alt="OLAS burned"
     primary={{
-      value: '$0',
-      text: 'of OLAS burned',
+      value: olasBurned ?? '--',
+      text: (
+        <>
+          OLAS burned
+          <StaleIndicator status={olasBurnedStatus} />
+        </>
+      ),
       link: '/data#protocol-fees',
+      status: olasBurnedStatus,
       isLinkExternal: false,
     }}
   />

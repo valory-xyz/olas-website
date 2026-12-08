@@ -1,7 +1,12 @@
-import type { AgentEconomiesMetricsData } from 'common-util/api/agent-economies';
 import type { OtherMetricsData } from 'common-util/api/other-metrics';
+import {
+  OLAS_BURN_CHECKPOINT,
+  OLAS_BURNED_SOURCE,
+  isResumableBurnValue,
+} from 'common-util/api/other-metrics/olas-burned-math';
 import { REVALIDATE_DURATION, isHeroFeatureActive } from 'common-util/constants';
-import { getSnapshot } from 'common-util/snapshot-storage';
+import { createStaleStatus } from 'common-util/graphql/metric-utils';
+import { getSnapshot, loadSnapshot } from 'common-util/snapshot-storage';
 import { AgentsWorkingTogether } from 'components/HomepageSection/AgentsWorkingTogether';
 import Hero from 'components/HomepageSection/Hero';
 import Media from 'components/HomepageSection/Media';
@@ -18,8 +23,7 @@ export default function Home({
   protocolMetrics,
   snapshotTimestamp,
   protocolSnapshotTimestamp,
-  olasBurned,
-  economySnapshotTimestamp,
+  olasBurnedWei,
   showHeroFeature,
 }) {
   const router = useRouter();
@@ -41,8 +45,7 @@ export default function Home({
         protocolMetrics={protocolMetrics}
         snapshotTimestamp={snapshotTimestamp}
         protocolSnapshotTimestamp={protocolSnapshotTimestamp}
-        olasBurned={olasBurned}
-        economySnapshotTimestamp={economySnapshotTimestamp}
+        olasBurnedWei={olasBurnedWei}
       />
       <PropelledBy />
       <Media />
@@ -51,18 +54,36 @@ export default function Home({
 }
 
 export const getStaticProps = async () => {
-  const [metricsSnapshot, otherSnapshot, economySnapshot] = await Promise.all([
+  // `loadSnapshot` for `other`: the burn tile needs to tell a failed read from a snapshot
+  // that holds no burn total yet.
+  const [metricsSnapshot, otherResult] = await Promise.all([
     getSnapshot({ category: 'main' }),
-    getSnapshot({ category: 'other' }),
-    // Only for `olasBurned`, so the burned sentence follows the data rather than
-    // asserting a hardcoded zero.
-    getSnapshot({ category: 'agent-economies' }),
+    loadSnapshot({ category: 'other' }),
   ]);
+  const otherSnapshot = otherResult.outcome === 'found' ? otherResult.snapshot : null;
 
   const metrics = metricsSnapshot?.data ?? null;
-  // Only the protocol slice — the rest of the 'other' snapshot (tokenomics
-  // series, holders) would bloat the page JSON for nothing.
-  const protocolMetrics = (otherSnapshot?.data as OtherMetricsData | null)?.protocol ?? null;
+  const otherData = (otherSnapshot?.data as OtherMetricsData | null) ?? null;
+  // Only the protocol slice and the burn total — the rest of the 'other' snapshot
+  // (tokenomics series, holders) would bloat the page JSON for nothing.
+  const protocolMetrics = otherData?.protocol ?? null;
+
+  // Only the total reaches the page. Until a run has stored a usable one (the first
+  // refresh after deployment), the verified checkpoint stands in, flagged as lagging: a
+  // lower bound rather than a blank tile. A snapshot that could not be read gets no
+  // stand-in: a later total may already be published, and the checkpoint would show less.
+  const olasBurned = otherData?.olasBurned;
+  const checkpointStatus = createStaleStatus({
+    indexingErrors: [],
+    fetchErrors: [],
+    laggingSubgraphs: [OLAS_BURNED_SOURCE],
+  });
+  let olasBurnedWei = null;
+  if (otherResult.outcome !== 'error') {
+    olasBurnedWei = isResumableBurnValue(olasBurned?.value)
+      ? { value: olasBurned.value.totalWei, status: olasBurned.status ?? checkpointStatus }
+      : { value: OLAS_BURN_CHECKPOINT.totalWei, status: checkpointStatus };
+  }
 
   return {
     props: {
@@ -71,11 +92,10 @@ export const getStaticProps = async () => {
       // Fallback "as of" for metrics whose source is lagging: `status.lastValidAt`
       // is null in that case, but the snapshot itself is still dated.
       snapshotTimestamp: metricsSnapshot?.timestamp ?? null,
-      // PoL metrics come from the `other` snapshot, which refreshes on its own cadence.
+      // PoL metrics and the burn total come from the `other` snapshot, which refreshes
+      // on its own cadence.
       protocolSnapshotTimestamp: otherSnapshot?.timestamp ?? null,
-      olasBurned:
-        (economySnapshot?.data as AgentEconomiesMetricsData)?.mechFees?.olasBurned ?? null,
-      economySnapshotTimestamp: economySnapshot?.timestamp ?? null,
+      olasBurnedWei,
       // Resolved here, not at render: deciding on the client would let the
       // boundary fall between server and browser and cause a hydration
       // mismatch. ISR picks the expiry up within REVALIDATE_DURATION.

@@ -31,6 +31,8 @@ type FlywheelMetrics = {
   ataTransactionsStatus?: MetricStatus;
   transactions?: string;
   transactionsStatus?: MetricStatus;
+  olasBurned?: string;
+  olasBurnedStatus?: MetricStatus;
 };
 
 type FlywheelDesktopProps = {
@@ -102,7 +104,10 @@ export const FlywheelDesktop = ({ metrics, protocolMetrics }: FlywheelDesktopPro
         </div>
 
         <div data-fw="burned" className="absolute left-[27px] top-[333px] z-10">
-          <OlasBurnedCard />
+          <OlasBurnedCard
+            olasBurned={metrics.olasBurned}
+            olasBurnedStatus={metrics.olasBurnedStatus}
+          />
         </div>
 
         <div data-fw="pol" className="absolute left-[393px] top-[224px] w-[545px] h-[340px]">

@@ -140,6 +140,11 @@ jobs:
       # protocol-fee number and decides when a lower reading is refused.
       - name: Run mech-fees math unit tests
         run: yarn mech-fees-math:test
+      # olas-burned math builds the published "OLAS burned" total from Burned events one
+      # block range at a time. A range skipped or read twice changes the number with no
+      # error, so the range boundaries and the retry at a smaller size are pinned here.
+      - name: Run olas-burned math unit tests
+        run: yarn olas-burned-math:test
       # mech-requests-math splits the published request totals into on-chain and settled
       # off-chain counts, and refuses a chain whose sender off-chain sum exceeds its globals.
       - name: Run mech-requests math unit tests

@@ -1,6 +1,6 @@
 import { CHAIN_CONFIG, VOTE_WEIGHTING_ADDRESS } from 'common-util/constants';
 import { minIntervalMs, pacedRead } from 'common-util/rpc-pace';
-import { Abi, createPublicClient, http } from 'viem';
+import { Abi, AbiEvent, createPublicClient, http } from 'viem';
 import { mainnet } from 'viem/chains';
 import olasAbi from '../data/ABIs/Olas.json';
 import tokenomicsAbi from '../data/ABIs/Tokenomics.json';
@@ -12,6 +12,7 @@ const ETHEREUM_RPC = process.env.ETHEREUM_RPC || 'https://ethereum-rpc.publicnod
 
 export const olasAddress: `0x${string}` = '0x0001A500A6B18995B03f44bb040A5fFc28E45CB0';
 export const tokenomicsAddress: `0x${string}` = '0xc096362fa6f4A4B1a9ea68b1043416f3381ce300';
+export const burnerAddress: `0x${string}` = '0x51eb65012ca5cEB07320c497F4151aC207FEa4E0';
 export const voteWeightingAddress = VOTE_WEIGHTING_ADDRESS as `0x${string}`;
 
 const ethereumClient = createPublicClient({
@@ -43,6 +44,58 @@ const narrowReadContract = (client: { readContract: unknown }): ReadContractFn =
 const rawEthereumRead = narrowReadContract(ethereumClient);
 const readContract: ReadContractFn = (params) =>
   pacedRead('ethereum', () => rawEthereumRead(params), `ethereum:${params.functionName}`);
+
+// The Burner's `Burned(uint256 amount)` event. `amount` is not indexed: it is the log data.
+const BURNED_EVENT = {
+  type: 'event',
+  name: 'Burned',
+  inputs: [{ name: 'amount', type: 'uint256', indexed: false }],
+} as const satisfies AbiEvent;
+
+// Same narrowing as `readContract` above: only the parameters used here, and the decoded
+// `args` read as unknown so the caller checks them instead of trusting the inference.
+type GetLogsFn = (params: {
+  address: `0x${string}`;
+  event: AbiEvent;
+  fromBlock: bigint;
+  toBlock: bigint;
+}) => Promise<Array<{ args?: Record<string, unknown> }>>;
+
+const rawEthereumGetLogs = ethereumClient.getLogs as unknown as GetLogsFn;
+
+/**
+ * The `amount` of every `Burned` event the Burner contract emitted in blocks
+ * `fromBlock … toBlock`, both inclusive. One paced `eth_getLogs` call; a node that
+ * refuses the range throws. Non-strict on purpose: a log viem cannot decode comes back
+ * with an undefined amount, so the caller can fail the range instead of dropping a burn.
+ */
+export const getBurnerBurnedAmounts = async (
+  fromBlock: number,
+  toBlock: number
+): Promise<unknown[]> => {
+  const logs = await pacedRead(
+    'ethereum',
+    () =>
+      rawEthereumGetLogs({
+        address: burnerAddress,
+        event: BURNED_EVENT,
+        fromBlock: BigInt(fromBlock),
+        toBlock: BigInt(toBlock),
+      }),
+    'ethereum:getLogs:Burned'
+  );
+  return logs.map((log) => log.args?.amount);
+};
+
+/** Number of the latest finalized Ethereum block, which can no longer be reorganised. */
+export const getFinalizedEthereumBlockNumber = async (): Promise<number> => {
+  const block = await pacedRead(
+    'ethereum',
+    () => ethereumClient.getBlock({ blockTag: 'finalized' }),
+    'ethereum:getBlock:finalized'
+  );
+  return Number(block.number);
+};
 
 // Per-chain read-contract functions built from CHAIN_CONFIG RPCs (server-only).
 // Note: unlike the Ethereum reader above, there is no public-RPC fallback — a
