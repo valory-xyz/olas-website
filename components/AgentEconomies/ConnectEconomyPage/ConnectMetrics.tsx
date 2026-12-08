@@ -89,7 +89,9 @@ export const ConnectMetrics = ({ metrics = null, snapshotTimestamp = null }) => 
             href={CONNECT_DATA_URL}
           />
           Total Agents
-          <Popover>Every Connect agent ever set up, whether or not still running</Popover>
+          <Popover contentClassName="max-w-[320px]">
+            Every Connect agent ever set up, whether or not still running
+          </Popover>
         </div>
         <MetricContext
           label="Total Agents"
