@@ -27,7 +27,7 @@ const TOTALS = [
     )}`,
     note: `Requests on ${formatConnectChains(
       CONNECT_CHAINS_WITHOUT_MARKETPLACE
-    )} are not counted: the site has no Olas Marketplace source there.`,
+    )} are not counted: the site doesn't read them.`,
   },
   {
     id: 'onchainExecutions',

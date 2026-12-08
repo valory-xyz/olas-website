@@ -68,8 +68,8 @@ export const ConnectMetricsInfo = () => (
           <strong>Olas Marketplace requests</strong> is <code>requestsPerAgents.requestsCount</code>{' '}
           for agent ID {CONNECT_AGENT_ID}: all requests sent to the Olas Marketplace by Connect
           services since launch. Requests on{' '}
-          {formatConnectChains(CONNECT_CHAINS_WITHOUT_MARKETPLACE)} are not counted: the site has no
-          Olas Marketplace source there.
+          {formatConnectChains(CONNECT_CHAINS_WITHOUT_MARKETPLACE)} are not counted: the site
+          doesn&apos;t query the Olas Marketplace subgraph there.
         </li>
         <li>
           <strong>Successful on-chain executions</strong> is <code>agentPerformances.txCount</code>{' '}

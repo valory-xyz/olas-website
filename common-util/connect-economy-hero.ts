@@ -212,7 +212,7 @@ export function initConnectEconomyHero(
   art.setAttribute('role', 'img');
   art.setAttribute(
     'aria-label',
-    'Connect agents on three blockchain islands under the Olas Marketplace'
+    'For example, Connect agents on three blockchain islands under the Olas Marketplace'
   );
 
   const pct = (v: number, of: number) => `${((100 * v) / of).toFixed(4)}%`;

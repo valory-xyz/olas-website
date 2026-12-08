@@ -36,7 +36,7 @@ type ServicesPage = WithMeta<{ services: { id: string }[] }>;
 type Status = { indexingErrors: string[]; fetchErrors: string[]; laggingSubgraphs: string[] };
 
 const SERVICES_PAGE_SIZE = 1000;
-// Tens of Connect services per chain today; 20 pages is ample headroom.
+// Reads up to 20 pages of 1,000 services per chain.
 const SERVICES_MAX_PAGES = 20;
 
 /**
@@ -129,7 +129,7 @@ const fetchConnectRegistryMetrics = async () => {
 
 /**
  * All-time Olas Marketplace requests sent by Connect Safes, on the Connect chains that have
- * a Marketplace source (`CONNECT_MARKETPLACE_CHAINS`; Celo has none).
+ * a Marketplace source the site reads (`CONNECT_MARKETPLACE_CHAINS`; not Celo).
  */
 const fetchConnectMarketplaceRequests = async (): Promise<MetricWithStatus<number | null>> => {
   const query = { agentId: CONNECT_AGENT_ID };

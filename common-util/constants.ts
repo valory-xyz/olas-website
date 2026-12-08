@@ -207,7 +207,8 @@ export const CONNECT_CHAIN_NAMES: Record<ConnectChain, string> = {
   base: 'Base',
 };
 
-// The Connect chains with an Olas Marketplace source: Celo has none, so Celo requests are not counted.
+// The Connect chains whose Olas Marketplace requests the site reads. Celo's Marketplace subgraph
+// is not queried (see indexers.ts), so Celo requests are not counted.
 export type ConnectMarketplaceChain = Extract<ConnectChain, MarketplaceChain>;
 export const CONNECT_MARKETPLACE_CHAINS = CONNECT_CHAINS.filter(
   (chain): chain is ConnectMarketplaceChain =>

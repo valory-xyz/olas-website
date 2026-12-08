@@ -213,6 +213,7 @@ const ECONOMY_META: Record<string, EconomyMeta> = {
         markers: [
           { date: '2026-07-28', label: 'Connect launched publicly on Gnosis and Polygon' },
           { date: '2026-09-17', label: 'Connect launched publicly on Robinhood Chain' },
+          { date: '2026-12-03', label: 'Connect added 5 more chains' },
         ],
       },
     ],
