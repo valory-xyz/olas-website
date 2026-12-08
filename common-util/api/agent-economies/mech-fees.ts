@@ -142,11 +142,6 @@ export const fetchMechFeeMetrics = async () => {
       recievedFees: createMetric(Number(outUsd.toFixed(6))),
       unclaimedFees: createMetric(Number(unclaimed.toFixed(6))),
       protocolFees: collectedFeesMetric,
-      // A hardcoded placeholder, not a measurement: we do not index the burns executed by
-      // the buy-back-and-burn module, so there is nothing here to sum. Denominated in
-      // OLAS, a different unit from the USD figures above.
-      // TODO: read executed burns from BuyBackBurner and report the real total.
-      olasBurned: createMetric(0),
     };
   } catch (error) {
     console.error('Error fetching mech fees from subgraphs:', error);
@@ -162,7 +157,6 @@ export const fetchMechFeeMetrics = async () => {
       recievedFees: errorMetric,
       unclaimedFees: errorMetric,
       protocolFees: errorMetric,
-      olasBurned: errorMetric,
     };
   }
 };

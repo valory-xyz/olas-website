@@ -1,3 +1,4 @@
+import { formatOlasBurnedWei } from 'common-util/api/other-metrics/olas-burned-math';
 import { MARKETPLACE_CHAIN_SCOPE } from 'common-util/indexers';
 import { FEE_LIVE_SINCE_SEC } from 'common-util/constants';
 import { formatUtcDate } from 'common-util/time';
@@ -33,14 +34,12 @@ type ActivitySummaryProps = {
   snapshotTimestamp?: number | null;
   /**
    * Timestamp of the `other` snapshot, which is where the protocol-owned-liquidity
-   * metrics come from. It refreshes every 6 hours against the main snapshot's hourly
-   * cadence, so the two must not share a fallback.
+   * metrics and the burn total come from. It refreshes every 6 hours against the main
+   * snapshot's hourly cadence, so the two must not share a fallback.
    */
   protocolSnapshotTimestamp?: number | null;
-  /** OLAS burned to date, from the `agent-economies` snapshot's mech-fee slice. */
-  olasBurned?: Metric;
-  /** Timestamp of the `agent-economies` snapshot, which `olasBurned` comes from. */
-  economySnapshotTimestamp?: number | null;
+  /** OLAS burned by the Burner contract on Ethereum, in wei, from the `other` snapshot. */
+  olasBurnedWei?: Partial<MetricWithStatus<string | null>> | null;
 };
 
 /**
@@ -82,8 +81,7 @@ export const ActivitySummary = ({
   protocolMetrics,
   snapshotTimestamp = null,
   protocolSnapshotTimestamp = null,
-  olasBurned,
-  economySnapshotTimestamp = null,
+  olasBurnedWei = null,
 }: ActivitySummaryProps) => {
   const asOfFallback = snapshotTimestamp;
 
@@ -165,26 +163,22 @@ export const ActivitySummary = ({
           window: 'all time',
           asOfFallback,
         }),
-        // Read from the metric rather than asserted, so the sentence stays true once the
-        // burn mechanism goes live and the figure stops being zero. The explanation of
-        // *why* it is zero is attached only while it is.
-        buildMetricContext({
-          value: olasBurned?.value,
-          status: olasBurned?.status,
-          unit: 'OLAS',
-          noun: 'burned to date',
-          // Says only what this site knows. It does not index executed burns, so the zero
-          // is a placeholder, not a measurement — and any claim about how the protocol
-          // burns belongs to the protocol docs, not to a metric caption.
-          note:
-            Number(olasBurned?.value ?? 0) > 0
-              ? undefined
-              : 'This figure is a placeholder rather than a measurement: this site does not yet index executed OLAS burns, so it does not track what the buy-back-and-burn module has burned.',
-          window: 'all time',
-          asOfFallback: economySnapshotTimestamp,
-        }),
       ]
     : [];
+
+  // Outside the `metrics` guard: the burn total comes from the `other` snapshot. The value
+  // goes through the tile's formatter, so the sentence and the tile print one figure. The
+  // scope is named because it is not every OLAS ever burned: burns made by other means
+  // are not in this total.
+  const burnLine = buildMetricContext({
+    value: formatOlasBurnedWei(olasBurnedWei?.value),
+    status: olasBurnedWei?.status,
+    unit: 'OLAS',
+    noun: "burned by the protocol's Burner contract on Ethereum",
+    note: "The figure is the total of all burns the Burner contract has executed, read from the contract's Burned events on Ethereum and rounded down to whole tokens. OLAS burned by other means, such as the unvested OLAS burned through governance proposals, is not included.",
+    window: 'all time',
+    asOfFallback: protocolSnapshotTimestamp,
+  });
 
   // Protocol-owned liquidity. The panel renders one pill per chain showing only a
   // dollar figure, and it renders twice (desktop diagram + mobile grid), so the
@@ -255,7 +249,9 @@ export const ActivitySummary = ({
     `Fees from protocol-owned liquidity are currently ${switchState('pol')} and stay in the pools. Turning them on is subject to the implementation of AIP-7, which is designed to burn OLAS and send the remaining tokens to the Olas Treasury.`,
   ];
 
-  const lines = [...activityLines, ...polLines, polFeesLine, ...feeSwitchLines].filter(Boolean);
+  const lines = [...activityLines, burnLine, ...polLines, polFeesLine, ...feeSwitchLines].filter(
+    Boolean
+  );
 
   if (lines.length === 0) return null;
 

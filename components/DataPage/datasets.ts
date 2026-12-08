@@ -212,6 +212,7 @@ export const DATASETS: DatasetEntry[] = [
   {
     id: 'protocol-fees',
     name: 'Protocol Fees and OLAS Burn',
-    description: 'Tracks the amount of protocol fees collected by the Mech Marketplace.',
+    description:
+      'Tracks the amount of protocol fees collected by the Mech Marketplace and the amount of OLAS burned by the protocol’s Burner contract on Ethereum.',
   },
 ];

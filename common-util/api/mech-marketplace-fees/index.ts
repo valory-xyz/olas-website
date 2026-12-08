@@ -45,7 +45,7 @@ import {
  * Counted: USDC trackers, Robinhood USDG and Gnosis xDAI (1 USD), plus ETH on
  * Base/Optimism and POL on Polygon priced via Chainlink. Not counted: ETH on
  * Ethereum/Arbitrum/Robinhood, CELO, NVM credits and all OLAS trackers (OLAS fees are
- * burned — see `olasBurned` in agent-economies/mech-fees.ts). Robinhood ETH is out because
+ * burned, so they stay out of this USD total). Robinhood ETH is out because
  * its ETH/USD feed routinely goes over an hour between rounds, past
  * `CHAINLINK_MAX_ANSWER_AGE_SEC`.
  *

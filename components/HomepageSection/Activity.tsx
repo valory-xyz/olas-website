@@ -1,3 +1,4 @@
+import { formatOlasBurnedWei } from 'common-util/api/other-metrics/olas-burned-math';
 import { MetricStatus } from 'common-util/graphql/types';
 import SectionHeading from 'components/SectionHeading';
 import { Link } from 'components/ui/typography';
@@ -36,11 +37,10 @@ type ActivityProps = {
   protocolMetrics?: ProtocolActivityMetrics;
   /** Fallback as-of timestamp for metrics whose source is lagging. */
   snapshotTimestamp?: number | null;
-  /** As-of fallback for the protocol-owned-liquidity lines, from the `other` snapshot. */
+  /** As-of fallback for the protocol-owned-liquidity lines and the burn total, from the `other` snapshot. */
   protocolSnapshotTimestamp?: number | null;
-  /** OLAS burned to date, from the `agent-economies` snapshot. */
-  olasBurned?: { value?: number | string; status?: MetricStatus };
-  economySnapshotTimestamp?: number | null;
+  /** OLAS burned by the Burner contract on Ethereum, in wei, from the `other` snapshot. */
+  olasBurnedWei?: { value?: string | null; status?: MetricStatus } | null;
 };
 
 export const Activity = ({
@@ -48,12 +48,18 @@ export const Activity = ({
   protocolMetrics = null,
   snapshotTimestamp = null,
   protocolSnapshotTimestamp = null,
-  olasBurned,
-  economySnapshotTimestamp = null,
+  olasBurnedWei = null,
 }: ActivityProps) => {
   const processedMetrics = useMemo(() => {
+    // From the `other` snapshot, so it does not depend on `metrics` being present.
+    const olasBurned = {
+      olasBurned: formatOlasBurnedWei(olasBurnedWei?.value) ?? '--',
+      olasBurnedStatus: olasBurnedWei?.status,
+    };
+
     if (!metrics) {
       return {
+        ...olasBurned,
         transactions: '--',
         transactionsStatus: undefined,
         olasStaked: '--',
@@ -73,6 +79,7 @@ export const Activity = ({
     }
 
     return {
+      ...olasBurned,
       transactions: metrics.transactions?.value?.toLocaleString() || '--',
       transactionsStatus: metrics.transactions?.status,
       olasStaked: metrics.olasStaked?.value?.toLocaleString() || '--',
@@ -89,7 +96,7 @@ export const Activity = ({
       totalOperators: metrics.totalOperators?.value?.toLocaleString() || '--',
       totalOperatorsStatus: metrics.totalOperators?.status,
     };
-  }, [metrics]);
+  }, [metrics, olasBurnedWei]);
 
   return (
     <div>
@@ -98,8 +105,7 @@ export const Activity = ({
         protocolMetrics={protocolMetrics}
         snapshotTimestamp={snapshotTimestamp}
         protocolSnapshotTimestamp={protocolSnapshotTimestamp}
-        olasBurned={olasBurned}
-        economySnapshotTimestamp={economySnapshotTimestamp}
+        olasBurnedWei={olasBurnedWei}
       />
       <div className="max-w-4xl mx-auto">
         <SectionHeading
@@ -165,7 +171,10 @@ export const Activity = ({
           feesCollectedStatus={processedMetrics.feesCollectedStatus}
         />
         <OlasIsBurnedArrow pointsDown className="mx-auto mb-2" />
-        <OlasBurnedCard />
+        <OlasBurnedCard
+          olasBurned={processedMetrics.olasBurned}
+          olasBurnedStatus={processedMetrics.olasBurnedStatus}
+        />
         <Image
           src={`${imgPath}mobile-arrow5.png`}
           alt="arrow"
