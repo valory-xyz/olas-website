@@ -1,4 +1,9 @@
-import { CONNECT_AGENT_ID, CONNECT_CHAINS } from 'common-util/constants';
+import {
+  CONNECT_AGENT_ID,
+  CONNECT_CHAINS,
+  CONNECT_MARKETPLACE_CHAINS,
+  type ConnectChain,
+} from 'common-util/constants';
 import { requestMarketplace, requestRegistry } from 'common-util/graphql/indexer-requests';
 import {
   checkSubgraphLag,
@@ -16,8 +21,6 @@ import {
 } from 'common-util/graphql/queries';
 import { MetricWithStatus, WithMeta } from 'common-util/graphql/types';
 import { getMidnightUtcTimestampDaysAgo } from 'common-util/time';
-
-type ConnectChain = (typeof CONNECT_CHAINS)[number];
 
 type ConnectRegistryResult = WithMeta<{
   dailyAgentPerformances: { dayTimestamp: string; activeMultisigCount: number }[];
@@ -37,25 +40,26 @@ const SERVICES_PAGE_SIZE = 1000;
 const SERVICES_MAX_PAGES = 20;
 
 /**
- * Runs one query per Connect chain alongside its head block, and hands each healthy
- * response to `read`. A rejected chain lands in `fetchErrors`, so `mergeWithFallback`
- * holds the previous value rather than publishing a total missing that chain.
+ * Runs one query per chain alongside its head block, and hands each healthy response to
+ * `read`. A rejected chain lands in `fetchErrors`, so `mergeWithFallback` holds the previous
+ * value rather than publishing a total missing that chain.
  */
-const queryConnectChains = async <T extends WithMeta<object>>(
+const queryConnectChains = async <C extends ConnectChain, T extends WithMeta<object>>(
   sourcePrefix: string,
-  request: (chain: ConnectChain) => Promise<T>,
+  chains: readonly C[],
+  request: (chain: C) => Promise<T>,
   read: (data: T) => void
 ): Promise<Status> => {
   const status: Status = { indexingErrors: [], fetchErrors: [], laggingSubgraphs: [] };
   const results = await Promise.allSettled([
-    ...CONNECT_CHAINS.map(request),
-    ...CONNECT_CHAINS.map((chain) => getChainBlockNumber(chain)),
+    ...chains.map(request),
+    ...chains.map((chain) => getChainBlockNumber(chain)),
   ]);
 
-  CONNECT_CHAINS.forEach((chain, index) => {
+  chains.forEach((chain, index) => {
     const source = `${sourcePrefix}:${chain}`;
     const queryResult = results[index];
-    const blockResult = results[index + CONNECT_CHAINS.length];
+    const blockResult = results[index + chains.length];
 
     if (queryResult.status === 'rejected') {
       console.error(source, queryResult.reason);
@@ -91,8 +95,9 @@ const fetchConnectRegistryMetrics = async () => {
   let executions = 0;
 
   try {
-    const status = await queryConnectChains<ConnectRegistryResult>(
+    const status = await queryConnectChains(
       'registry',
+      CONNECT_CHAINS,
       (chain) =>
         requestRegistry<ConnectRegistryResult>(chain, {
           subgraph: getConnectRegistryQuery(query),
@@ -122,14 +127,18 @@ const fetchConnectRegistryMetrics = async () => {
   }
 };
 
-/** All-time Olas Marketplace requests sent by Connect Safes, across chains. */
+/**
+ * All-time Olas Marketplace requests sent by Connect Safes, on the Connect chains that have
+ * a Marketplace source (`CONNECT_MARKETPLACE_CHAINS`; Celo has none).
+ */
 const fetchConnectMarketplaceRequests = async (): Promise<MetricWithStatus<number | null>> => {
   const query = { agentId: CONNECT_AGENT_ID };
   let requests = 0;
 
   try {
-    const status = await queryConnectChains<ConnectMarketplaceResult>(
+    const status = await queryConnectChains(
       'marketplace',
+      CONNECT_MARKETPLACE_CHAINS,
       (chain) =>
         requestMarketplace<ConnectMarketplaceResult>(chain, {
           subgraph: getAgentMarketplaceRequestsQuery(query),
@@ -155,9 +164,10 @@ const fetchConnectTotalAgents = async (): Promise<MetricWithStatus<number | null
   let services = 0;
 
   try {
-    const status = await queryConnectChains<ServicesPage>(
+    const status = await queryConnectChains(
       'registry',
-      async (chain) => {
+      CONNECT_CHAINS,
+      async (chain): Promise<ServicesPage> => {
         const ids = new Set<string>();
         let cursor = '';
         let page: ServicesPage;

@@ -1,5 +1,11 @@
 import Image from 'next/image';
 
+import {
+  CONNECT_CHAINS,
+  CONNECT_CHAINS_WITHOUT_MARKETPLACE,
+  CONNECT_MARKETPLACE_CHAINS,
+  formatConnectChains,
+} from 'common-util/constants';
 import { isFrozen } from 'common-util/graphql/metric-utils';
 import SectionWrapper from 'components/Layout/SectionWrapper';
 import { Card } from 'components/ui/card';
@@ -10,13 +16,18 @@ import { Link } from 'components/ui/typography';
 
 import { CONNECT_DATA_URL, EXPLORE_CONNECT_URL } from './constants';
 
-const SCOPE = 'on Gnosis, Polygon and Robinhood Chain';
+const SCOPE = `on ${formatConnectChains(CONNECT_CHAINS)}`;
 
 const TOTALS = [
   {
     id: 'marketplaceRequests',
     label: 'Olas Marketplace requests',
-    noun: `requests Connect agents sent to AI agents on the Olas Marketplace ${SCOPE}`,
+    noun: `requests Connect agents sent to AI agents on the Olas Marketplace on ${formatConnectChains(
+      CONNECT_MARKETPLACE_CHAINS
+    )}`,
+    note: `Requests on ${formatConnectChains(
+      CONNECT_CHAINS_WITHOUT_MARKETPLACE
+    )} are not counted: the site has no Olas Marketplace source there.`,
   },
   {
     id: 'onchainExecutions',
@@ -101,6 +112,7 @@ export const ConnectMetrics = ({ metrics = null, snapshotTimestamp = null }) => 
               status={metrics?.[item.id]?.status}
               asOfFallback={snapshotTimestamp}
               noun={item.noun}
+              note={item.note}
               window="all time"
             />
           </div>

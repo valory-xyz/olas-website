@@ -3,6 +3,8 @@ import { GraphQLClient } from 'graphql-request';
 import {
   CONNECT_AGENT_ID,
   CONNECT_CHAINS,
+  CONNECT_MARKETPLACE_CHAINS,
+  type ConnectMarketplaceChain,
   OMENSTRAT_AGENT_CLASSIFICATION,
   POLYSTRAT_AGENT_CLASSIFICATION,
 } from 'common-util/constants';
@@ -931,13 +933,16 @@ export type ConnectExplorerSeries = {
   daa: DaaSeriesPoint[];
   marketplaceRequests: DaaSeriesPoint[];
   onchainExecutions: DaaSeriesPoint[];
+  /** Chains whose requests `marketplaceRequests` includes. Absent on series stored before it. */
+  requestChains?: string[];
 };
-type ConnectChain = (typeof CONNECT_CHAINS)[number];
+// Series stored before `requestChains` existed counted the requests on these chains.
+const LEGACY_CONNECT_REQUEST_CHAINS = ['gnosis', 'polygon', 'robinhood'];
 type ConnectService = { id: string; latestMultisig: string | null; historicalMultisigs: string[] };
 
 /** Both event streams increment the economy page's RequestsPerAgent counter. */
 const fetchConnectRequestCounts = async (
-  chain: ConnectChain,
+  chain: ConnectMarketplaceChain,
   startTs: number,
   endTs: number,
   budget: { left: number },
@@ -996,6 +1001,9 @@ const fetchConnectRequestCounts = async (
  * Reuse the Explorer registry pager/transform and Mech's event counting + history merge.
  * Registry metrics cover complete UTC days. Requests include today's partial day, as
  * Mech ATA does; first refresh backfills, later refreshes recount a recent window.
+ * A stored series that misses a Marketplace chain is recounted from the start, so that
+ * chain's older requests are included; a full recount gives the same series however
+ * often it runs.
  */
 export const fetchConnectExplorerSeries = async (
   previous?: ConnectExplorerSeries | null
@@ -1003,7 +1011,9 @@ export const fetchConnectExplorerSeries = async (
   const timestampGt = getMidnightUtcTimestampDaysAgo(SERIES_WINDOW_DAYS);
   const timestampLt = getMidnightUtcTimestampDaysAgo(0);
   const requestEnd = Math.floor(Date.now() / 1000);
-  const lastRequestDate = previous?.marketplaceRequests.at(-1)?.date;
+  const countedChains = previous?.requestChains ?? LEGACY_CONNECT_REQUEST_CHAINS;
+  const missesAChain = CONNECT_MARKETPLACE_CHAINS.some((chain) => !countedChains.includes(chain));
+  const lastRequestDate = missesAChain ? undefined : previous?.marketplaceRequests.at(-1)?.date;
   const requestStart = lastRequestDate
     ? Math.min(
         getMidnightUtcTimestampDaysAgo(ATA_CRON_FROM_DAYS),
@@ -1036,8 +1046,10 @@ export const fetchConnectExplorerSeries = async (
           }
         };
         recordMeta(`registry:${chain}:connect`, meta);
+        const marketplaceChain = CONNECT_MARKETPLACE_CHAINS.find((c) => c === chain);
+        if (!marketplaceChain) return;
         const counts = await fetchConnectRequestCounts(
-          chain,
+          marketplaceChain,
           requestStart,
           requestEnd,
           budget,
@@ -1069,6 +1081,12 @@ export const fetchConnectExplorerSeries = async (
       daa,
       onchainExecutions: transactions,
       marketplaceRequests: mergeSeries(previous?.marketplaceRequests, freshRequests),
+      // A full recount read from a lagging Marketplace indexer misses days that later runs,
+      // which recount only a recent window, never revisit: keep recounting until none lags.
+      requestChains:
+        missesAChain && laggingSubgraphs.some((source) => source.startsWith('marketplace:'))
+          ? previous?.requestChains
+          : [...CONNECT_MARKETPLACE_CHAINS],
     },
     status,
   };

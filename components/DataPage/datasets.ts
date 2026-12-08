@@ -1,3 +1,9 @@
+import {
+  CONNECT_AGENT_ID,
+  CONNECT_CHAINS,
+  CONNECT_CHAINS_WITHOUT_MARKETPLACE,
+  formatConnectChains,
+} from 'common-util/constants';
 import type { DatasetEntry } from 'common-util/structured-data';
 
 /**
@@ -72,8 +78,7 @@ export const DATASETS: DatasetEntry[] = [
   {
     id: 'connect-metrics',
     name: 'Connect Metrics',
-    description:
-      'Daily active agents, total agents, Olas Marketplace requests and successful on-chain executions for Connect agents (agent ID 116) on Gnosis, Polygon and Robinhood Chain.',
+    description: `Daily active agents, total agents, Olas Marketplace requests and successful on-chain executions for Connect agents (agent ID ${CONNECT_AGENT_ID}) on ${formatConnectChains(CONNECT_CHAINS)}; Olas Marketplace requests exclude ${formatConnectChains(CONNECT_CHAINS_WITHOUT_MARKETPLACE)}.`,
   },
   {
     id: 'mech-globals',

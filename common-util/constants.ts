@@ -1,3 +1,4 @@
+import { MARKETPLACE_CHAIN_KEYS, type MarketplaceChain } from 'common-util/indexers';
 import resources from 'data/resources.json';
 import tokens from 'data/tokens.json';
 
@@ -183,7 +184,46 @@ export const PREDICT_STAKING_AGENT_IDS: Record<'gnosis' | 'polygon', number[]> =
 // Pearl Connect: every instance is a service registered under this agent id, on whichever
 // of these chains the user picked (olas-operate-app `serviceTemplates/service/connect.ts`).
 export const CONNECT_AGENT_ID = 116;
-export const CONNECT_CHAINS = ['gnosis', 'polygon', 'robinhood'] as const;
+export const CONNECT_CHAINS = [
+  'gnosis',
+  'polygon',
+  'robinhood',
+  'ethereum',
+  'celo',
+  'arbitrum',
+  'optimism',
+  'base',
+] as const;
+export type ConnectChain = (typeof CONNECT_CHAINS)[number];
+
+export const CONNECT_CHAIN_NAMES: Record<ConnectChain, string> = {
+  gnosis: 'Gnosis',
+  polygon: 'Polygon',
+  robinhood: 'Robinhood Chain',
+  ethereum: 'Ethereum',
+  celo: 'Celo',
+  arbitrum: 'Arbitrum',
+  optimism: 'Optimism',
+  base: 'Base',
+};
+
+// The Connect chains with an Olas Marketplace source: Celo has none, so Celo requests are not counted.
+export type ConnectMarketplaceChain = Extract<ConnectChain, MarketplaceChain>;
+export const CONNECT_MARKETPLACE_CHAINS = CONNECT_CHAINS.filter(
+  (chain): chain is ConnectMarketplaceChain =>
+    (MARKETPLACE_CHAIN_KEYS as readonly string[]).includes(chain)
+);
+export const CONNECT_CHAINS_WITHOUT_MARKETPLACE = CONNECT_CHAINS.filter(
+  (chain) => !(CONNECT_MARKETPLACE_CHAINS as readonly string[]).includes(chain)
+);
+
+/** "A, B and C" in display names. */
+export const formatConnectChains = (chains: readonly ConnectChain[]) => {
+  const names = chains.map((chain) => CONNECT_CHAIN_NAMES[chain]);
+  return names.length > 1
+    ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
+    : (names[0] ?? '');
+};
 
 // Mech agent classification used for categorized request counts
 export const MECH_AGENT_CLASSIFICATION = {

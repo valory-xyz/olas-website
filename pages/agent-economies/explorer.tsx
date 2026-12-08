@@ -24,11 +24,13 @@ export const getStaticProps = async () => {
   // not the subgraph — so visits/ISR never hit the registry directly.
   const snapshot = await getSnapshot({ category: 'explorer' });
   const data = snapshot?.data as ExplorerMetricsData | undefined;
+  // `requestChains` is refresh bookkeeping, not a series to chart.
+  const { daa = [], marketplaceRequests = [], onchainExecutions = [] } = data?.connect?.value ?? {};
 
   const economies: ExplorerEconomies = {
     connect: {
       connect: {
-        series: data?.connect?.value ?? { daa: [], marketplaceRequests: [], onchainExecutions: [] },
+        series: { daa, marketplaceRequests, onchainExecutions },
         status: data?.connect?.status ?? null,
       },
     },

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { SECTION_BOX_CLASS, SECTION_H2_CLASS } from 'common-util/classes';
+import { CONNECT_CHAINS, formatConnectChains } from 'common-util/constants';
 import SectionWrapper from 'components/Layout/SectionWrapper';
 import { Button } from 'components/ui/button';
 
@@ -11,8 +12,8 @@ export const FollowTheEconomy = () => (
     <div className="max-w-[650px] mx-auto text-center flex flex-col items-center gap-6">
       <h2 className={SECTION_H2_CLASS}>Follow the Connect economy</h2>
       <p className="text-lg leading-6 text-slate-600">
-        The Agent Economy Explorer shows Connect agents activity on Gnosis, Polygon and Robinhood
-        Chain over time.
+        The Agent Economy Explorer shows Connect agents activity on{' '}
+        {formatConnectChains(CONNECT_CHAINS)} over time.
       </p>
       <div className="flex flex-wrap justify-center gap-4">
         <Button variant="default" asChild className="max-sm:grow">
