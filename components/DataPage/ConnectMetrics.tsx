@@ -1,5 +1,11 @@
 import { SUB_HEADER_LG_CLASS, TEXT_MEDIUM_CLASS } from 'common-util/classes';
-import { CONNECT_AGENT_ID, CONNECT_CHAINS } from 'common-util/constants';
+import {
+  CONNECT_AGENT_ID,
+  CONNECT_CHAINS,
+  CONNECT_CHAINS_WITHOUT_MARKETPLACE,
+  CONNECT_MARKETPLACE_CHAINS,
+  formatConnectChains,
+} from 'common-util/constants';
 import {
   getAgentMarketplaceRequestsQuery,
   getAgentMarketplaceRequestsSquidQuery,
@@ -19,6 +25,10 @@ import { CodeSnippet } from './CodeSnippet';
 import { IndexerLinks } from './IndexerLinks';
 
 const chains = [...CONNECT_CHAINS];
+const marketplaceChains = [...CONNECT_MARKETPLACE_CHAINS];
+const squidChains = CONNECT_CHAINS.filter(
+  (chain) => chain in REGISTRY_SQUID_URLS || chain in MARKETPLACE_SQUID_URLS
+);
 
 // The fetcher inlines midnight UTC 8 days ago and today; shown here as named placeholders.
 const registryQueryArgs = {
@@ -36,10 +46,11 @@ export const ConnectMetricsInfo = () => (
 
     <div className="space-y-6 mt-4">
       <p>
-        Every Connect agent is an Olas service registered under agent ID {CONNECT_AGENT_ID}, on
-        Gnosis, Polygon or Robinhood Chain. Its service Safe is its on-chain identity: it executes
-        the agent&apos;s transactions and sends its Olas Marketplace requests. The Connect economy
-        page shows four values, each summed across the three chains:
+        Every Connect agent is an Olas service registered under agent ID {CONNECT_AGENT_ID} on the
+        chain it runs on: {formatConnectChains(CONNECT_CHAINS)}. Its service Safe is its on-chain
+        identity: it executes the agent&apos;s transactions and sends its Olas Marketplace requests.
+        The Connect economy page shows four values, each summed across these chains except where
+        noted:
       </p>
       <ul className="list-disc list-inside space-y-2">
         <li>
@@ -56,7 +67,9 @@ export const ConnectMetricsInfo = () => (
         <li>
           <strong>Olas Marketplace requests</strong> is <code>requestsPerAgents.requestsCount</code>{' '}
           for agent ID {CONNECT_AGENT_ID}: all requests sent to the Olas Marketplace by Connect
-          services since launch.
+          services since launch. Requests on{' '}
+          {formatConnectChains(CONNECT_CHAINS_WITHOUT_MARKETPLACE)} are not counted: the site
+          doesn&apos;t query the Olas Marketplace subgraph there.
         </li>
         <li>
           <strong>Successful on-chain executions</strong> is <code>agentPerformances.txCount</code>{' '}
@@ -66,8 +79,8 @@ export const ConnectMetricsInfo = () => (
         </li>
       </ul>
       <p>
-        Gnosis and Polygon are read from The Graph subgraphs and Robinhood Chain from SQD squids,
-        with the same entities in both.
+        {formatConnectChains(squidChains)} are read from SQD squids and the other chains from The
+        Graph subgraphs, with the same entities in both.
       </p>
 
       <h3 className={`${TEXT_MEDIUM_CLASS} font-bold`}>Registry Query (DAAs and executions)</h3>
@@ -92,11 +105,11 @@ export const ConnectMetricsInfo = () => (
 
       <h3 className={`${TEXT_MEDIUM_CLASS} font-bold`}>Marketplace Requests Query</h3>
       <p className="text-purple-600">
-        Subgraph links: <IndexerLinks urls={MARKETPLACE_SUBGRAPH_URLS} chains={chains} />
+        Subgraph links: <IndexerLinks urls={MARKETPLACE_SUBGRAPH_URLS} chains={marketplaceChains} />
       </p>
       <CodeSnippet>{getAgentMarketplaceRequestsQuery(marketplaceQueryArgs)}</CodeSnippet>
       <p className="text-purple-600">
-        Squid links: <IndexerLinks urls={MARKETPLACE_SQUID_URLS} chains={chains} />
+        Squid links: <IndexerLinks urls={MARKETPLACE_SQUID_URLS} chains={marketplaceChains} />
       </p>
       <CodeSnippet>{getAgentMarketplaceRequestsSquidQuery(marketplaceQueryArgs)}</CodeSnippet>
     </div>
