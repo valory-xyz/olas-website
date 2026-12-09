@@ -1,8 +1,11 @@
 import { fetchAllAgentEconomiesMetrics } from 'common-util/api/agent-economies';
+import { requireCronAuth } from 'common-util/cron-auth';
 import { saveSnapshot } from 'common-util/snapshot-storage';
 import { NextApiRequest, NextApiResponse } from 'next';
 
-export default async function handler(_req: NextApiRequest, res: NextApiResponse) {
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  if (!requireCronAuth(req, res)) return;
+
   try {
     const metrics = await fetchAllAgentEconomiesMetrics();
 
