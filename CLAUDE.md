@@ -111,6 +111,7 @@ All env vars use `NEXT_PUBLIC_` prefix when needed client-side. Categories (see 
 - **Subgraphs** (per chain): `NEXT_PUBLIC_*_STAKING_SUBGRAPH_URL`, `NEXT_PUBLIC_*_REGISTRY_SUBGRAPH_URL`, `NEXT_PUBLIC_TOKENOMICS_*_SUBGRAPH_URL`, `NEXT_PUBLIC_*_MARKETPLACE_SUBGRAPH_URL`, `NEXT_PUBLIC_*_BABYDEGEN_SUBGRAPH_URL`, `NEXT_PUBLIC_*_MECH_FEES_*_SUBGRAPH_URL`, `NEXT_PUBLIC_LIQUIDITY_*_SUBGRAPH_URL`, plus `NEXT_PUBLIC_AUTONOLAS_SUBGRAPH_URL`, `NEXT_PUBLIC_LEGACY_MECH_FEES_GNOSIS_SUBGRAPH_URL`, `NEXT_PUBLIC_OLAS_PREDICT_AGENTS_SUBGRAPH_URL`; the polymarket data source is an SQD squid (OpenReader dialect): `NEXT_PUBLIC_OLAS_POLYMARKET_AGENTS_SQUID_URL`; Robinhood Chain has squids instead of subgraphs: `NEXT_PUBLIC_REGISTRY_ROBINHOOD_SQUID_URL`, `NEXT_PUBLIC_MARKETPLACE_ROBINHOOD_SQUID_URL`, `NEXT_PUBLIC_MECH_FEES_ROBINHOOD_SQUID_URL`, `NEXT_PUBLIC_TOKENOMICS_ROBINHOOD_SQUID_URL`, `NEXT_PUBLIC_LIQUIDITY_ROBINHOOD_SQUID_URL` (swap fees only); Base reads registry, staking, tokenomics and mech fees from squids: `NEXT_PUBLIC_REGISTRY_BASE_SQUID_URL`, `NEXT_PUBLIC_STAKING_BASE_SQUID_URL`, `NEXT_PUBLIC_TOKENOMICS_BASE_SQUID_URL`, `NEXT_PUBLIC_MECH_FEES_BASE_SQUID_URL`; Base and Polygon marketplace use `NEXT_PUBLIC_MARKETPLACE_BASE_SQUID_URL` and `NEXT_PUBLIC_MARKETPLACE_POLYGON_SQUID_URL`; Base babydegen and liquidity remain on subgraphs
 - **Balancer**: `NEXT_PUBLIC_GNOSIS_BALANCER_URL`, `NEXT_PUBLIC_POLYGON_BALANCER_URL`
 - **RPCs** (server-only, no `NEXT_PUBLIC_`): `ETHEREUM_RPC`, `GNOSIS_RPC`, `ARBITRUM_RPC`, `OPTIMISM_RPC`, `BASE_RPC`, `CELO_RPC`, `POLYGON_RPC`, `MODE_RPC`, `SOLANA_RPC`
+- **Cron**: `CRON_SECRET` (server-only). Vercel sends it as `Authorization: Bearer <CRON_SECRET>` with every cron call, and the refresh routes refuse anything else; with it unset they refuse every call except under `next dev`. Set in Vercel Production. Manual runs (backfills, preview triggers) send the header: `curl -H "Authorization: Bearer $CRON_SECRET" https://<host>/api/refresh-metrics/<route>`.
 - **Other**: `NEXT_PUBLIC_AFMDB_URL`, `NEXT_PUBLIC_QUOTE_TWEET_URL`, irrelevant-tools allow-lists for Omenstrat/Polystrat
 
 ### Styling
@@ -153,7 +154,7 @@ Queries live in `common-util/graphql/queries.ts`. When adding a new query:
 
 Follow the pattern in `pages/api/refresh-metrics/main.ts`:
 
-1. Guard non-`GET` methods with 405.
+1. Start with `if (!requireCronAuth(req, res)) return;` (`common-util/cron-auth.ts`): it answers non-`GET` with 405 and anything without `Authorization: Bearer ${CRON_SECRET}` with 401. Refresh routes only run for Vercel cron calls, which send that header; `yarn cron-auth:test` checks every handler calls it first.
 2. Call your `fetchAll*` builder; throw if it returns `null`.
 3. `saveSnapshot({ category, data })`. Pass `overwrite: true` only when you intend to drop the previous blob (skip the merge).
 4. Return `{ success, generatedAt, url, metrics }` on success; 500 with `error.message` on failure.
@@ -172,7 +173,7 @@ Follow the pattern in `pages/api/refresh-metrics/main.ts`:
 The blob filename is `metrics-${process.env.NODE_ENV}-<schemaVersion>-<category>.json`, where the schema version is resolved **per category** from `SCHEMA_VERSIONS` in `snapshot-storage.ts` (keyed by the category's first path segment, falling back to `DEFAULT_SCHEMA_VERSION`). When making a **breaking** change to a snapshot schema:
 
 1. Bump only the changed category's entry in `SCHEMA_VERSIONS` (e.g. a date suffix) so its new and old blobs don't collide. Do **not** bump globally — that would also reset unrelated categories, including slow-to-rebuild accumulators (`roi-distribution`, `predict-brier`, etc.) that backfill from genesis over many cron runs.
-2. Manually trigger the affected `refresh-metrics` endpoints on a Vercel preview to populate the new blobs before merging. For accumulator categories that can't rebuild in one run, copy the old blobs to the new filenames instead (schema permitting).
+2. Manually trigger the affected `refresh-metrics` endpoints on a Vercel preview to populate the new blobs before merging (send `Authorization: Bearer <CRON_SECRET>`; see Environment Variables). For accumulator categories that can't rebuild in one run, copy the old blobs to the new filenames instead (schema permitting).
 3. Clean up old blobs from the Vercel Blob dashboard after the rollout.
 
 ISR pages expect the blob shape they were built against — schema drift will surface as render failures, not warnings.
@@ -222,7 +223,7 @@ Applied to all paths: `Content-Security-Policy: frame-ancestors 'none'`, `X-Cont
 
 There is no test runner configured in this repo — verification relies on `yarn lint`, `yarn build`, and manual checks against the dev server. When changing snapshot pipelines:
 
-- Manually hit the `refresh-metrics` endpoint locally (or on a Vercel preview) and inspect the returned JSON.
+- Manually hit the `refresh-metrics` endpoint locally (or on a Vercel preview, with the `Authorization: Bearer <CRON_SECRET>` header) and inspect the returned JSON.
 - Verify graceful degradation: temporarily point a subgraph URL at a bad host and confirm `mergeWithFallback` preserves the previous valid value with `status.stale = true`.
 - Spot-check large `BigInt` values for formatting regressions.
 - Validate regional restrictions by setting `x-vercel-ip-country` headers in dev.

@@ -34,7 +34,8 @@
     "marketplace-indexers:test": "node --test common-util/indexers.test.mjs common-util/api/predict/marketplace-request-source.test.mjs",
     "mech-requests-math:test": "node --test common-util/api/agent-economies/mech-requests-math.test.mjs",
     "rpc-retry:test": "node --test common-util/rpc-retry.test.mjs",
-    "rpc-pace:test": "node --test common-util/rpc-pace.test.mjs"
+    "rpc-pace:test": "node --test common-util/rpc-pace.test.mjs",
+    "cron-auth:test": "node --test common-util/cron-auth.test.mjs"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.6",
