@@ -55,7 +55,7 @@
     "graphql-request": "7.2.0",
     "lodash": "4.18.0",
     "lucide-react": "0.414.0",
-    "next": "15.5.28",
+    "next": "15.5.29",
     "next-plausible": "3.12.4",
     "next-sitemap": "4.2.3",
     "postcss": "8.5.24",
