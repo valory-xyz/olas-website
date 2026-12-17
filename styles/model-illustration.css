@@ -1,6 +1,6 @@
 /*
  * Model pages' hero illustration (Olas-Predict-R1-14B design handoff 2026-09-22, "corners"
- * layout; the `.oi-qwen` rules adapt it for Olas-Predict-Qwen3.8-27B).
+ * layout; the `.oi-qwen` and `.oi-inkling` rules adapt it for the later models).
  * Scoped under `.oi-root`; the animation in `common-util/model-illustration.ts` drives the
  * `oi-*` hooks, so keep class names in sync with `components/ModelsPage/OlasPredictR1/
  * ModelIllustration.tsx`.
@@ -342,6 +342,23 @@
   top: 53px;
   border-radius: 30%;
   transform: rotate(45deg) skew(-4deg, -4deg);
+}
+
+/* Olas-Predict-Inkling-2-Small: the Qwen3.8-27B layout with a coral pebble. */
+.oi-root.oi-inkling .oi-question {
+  width: 380px;
+}
+.oi-root.oi-inkling .oi-model-space {
+  margin: 82px 0 12px;
+  gap: 20px;
+}
+.oi-root.oi-inkling .oi-model::before {
+  width: 148px;
+  height: 133px;
+  left: 41px;
+  top: 38px;
+  border-radius: 58% 42% 50% 50% / 50% 50% 48% 52%;
+  background: linear-gradient(215deg, #ffc08a, #ff8a76 35%, #f5648c 75%, #ec4f86);
 }
 
 @media (max-width: 460px) {

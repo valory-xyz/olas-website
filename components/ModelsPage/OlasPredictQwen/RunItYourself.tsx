@@ -20,9 +20,9 @@ const STEPS = [
 const STEP_SHADOW =
   '0 59px 11.5px rgba(117,136,169,0.03), 0 33px 10px rgba(117,136,169,0.1), 0 15px 7.5px rgba(117,136,169,0.17), 0 4px 4px rgba(117,136,169,0.2)';
 
-const Steps = () => (
+export const Steps = ({ steps }: { steps: { label: string; icon: string }[] }) => (
   <ol className="mx-auto flex w-full max-w-[280px] shrink-0 flex-col items-center gap-3 lg:mx-0">
-    {STEPS.map((step, index) => (
+    {steps.map((step, index) => (
       <li key={step.label} className="flex w-full flex-col items-center gap-3">
         {index > 0 && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -86,7 +86,7 @@ export const RunItYourself = () => (
         </div>
       </div>
 
-      <Steps />
+      <Steps steps={STEPS} />
     </div>
   </SectionWrapper>
 );

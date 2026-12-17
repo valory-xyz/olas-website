@@ -12,20 +12,16 @@ const CARD_HOVER_SHADOW =
 const CARD_SPECKLE =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.63 0 0 0 0 0.68 0 0 0 0 0.78 8 0 0 0 -5.45'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E\")";
 
-const PURPLE = 'text-[#7A2ADB]';
 const MUTED = 'text-[#7B8698]';
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
-  <div className={cn('text-[11px] lg:text-[16px] leading-none text-center', MUTED)}>{children}</div>
+  <div className={cn('text-sm lg:text-base leading-none lg:leading-none text-center', MUTED)}>
+    {children}
+  </div>
 );
 
 const ModelName = () => (
-  <div
-    className={cn(
-      'mt-1 text-[11px] lg:text-[13px] font-semibold leading-tight text-center',
-      PURPLE
-    )}
-  >
+  <div className="mt-1 text-sm lg:text-base font-semibold leading-tight lg:leading-tight text-center text-gray-900">
     {HERO_FEATURE.modelLines.map((line, i) => (
       <Fragment key={line}>
         {i > 0 && <br />}
@@ -62,7 +58,7 @@ export const HeroFeature = ({ className }: { className?: string }) => {
       </div>
 
       {/* The arrow is glued to the last word so it never wraps on its own. */}
-      <div className="mx-auto mt-3 w-[180px] lg:w-[230px] text-center text-xs lg:text-sm font-medium leading-snug text-gray-900">
+      <div className="mx-auto mt-3 w-[180px] lg:w-[230px] text-center text-xs lg:text-sm leading-snug text-gray-900">
         {headlineStart}{' '}
         <span className="whitespace-nowrap">
           {lastWord}

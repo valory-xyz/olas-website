@@ -1,5 +1,14 @@
 [
   {
+    "title": "Olas-Predict-Inkling-2-Small",
+    "description": "Forecasts real-world events",
+    "comparison": "Close to GPT-6.1 Sol",
+    "image": "/images/models-page/model-logo-inkling-2-small.png",
+    "link": "/models/olas-predict-inkling-2-small",
+    "gradientColor": "rgba(255, 122, 110, 0.15)",
+    "tagVariant": "coral"
+  },
+  {
     "title": "Olas-Predict-Qwen3.8-27B",
     "description": "Forecasts real-world events",
     "comparison": "Approaches GPT-5.6",
