@@ -80,8 +80,10 @@ const CHARTS = [ACCURACY, BRIER, AUC, ECE];
 
 const TEXT_CLASS = 'mx-auto max-w-[872px] text-balance text-base leading-6 text-[#4d596a]';
 
-/** The model's name, kept whole: its hyphens would let the browser split it. */
+/** Model names, kept whole: their hyphens and spaces would let the browser split them. */
 const NAME = <span className="whitespace-nowrap">{MODEL_NAME}</span>;
+const QWEN = <span className="whitespace-nowrap">Olas-Predict-Qwen3.8-27B</span>;
+const GPT = <span className="whitespace-nowrap">GPT-6.1 Sol</span>;
 
 export const ForecastingResults = () => (
   <SectionWrapper backgroundType="NONE" customClasses={`${SECTION_BOX_CLASS} bg-white`}>
@@ -91,11 +93,10 @@ export const ForecastingResults = () => (
           Forecasting results
         </h2>
         <p className={TEXT_CLASS}>
-          Tested against GPT-6.1 Sol,{' '}
-          <span className="whitespace-nowrap">Olas-Predict-Qwen3.8-27B</span> and its own base model
-          on {results.markets} prediction markets, {NAME} had the lowest forecast error and the
-          highest AUC of the four, and its accuracy is on par with{' '}
-          <span className="whitespace-nowrap">GPT-6.1 Sol</span>.
+          {NAME} was tested on {results.markets} prediction markets against {GPT}, {QWEN} and its
+          own base model. Its accuracy was on par with {GPT}, and it had the lowest Brier forecast
+          error and the highest AUC of the four. {QWEN}, the previous model in the series, was the
+          most accurate and had the lowest calibration&nbsp;error.
         </p>
       </div>
       {/* The charts are drawn on the client as images, so their numbers are also given as
@@ -114,10 +115,9 @@ export const ForecastingResults = () => (
         ))}
       </div>
       <p className="mx-auto mt-6 max-w-[872px] text-pretty text-center text-sm leading-5 text-[#4d596a]">
-        {NAME} leads <span className="whitespace-nowrap">Olas-Predict-Qwen3.8-27B</span> in forecast
-        error and AUC by less than the margin of this test. The figures on the{' '}
-        <span className="whitespace-nowrap">Olas-Predict-Qwen3.8-27B</span> page come from other
-        markets and can&apos;t be compared with these.
+        {QWEN} leads {NAME} in accuracy by more than this test&apos;s margin of error. In Brier
+        forecast error and AUC, {NAME} leads by less than that margin. The figures on the {QWEN}{' '}
+        page come from other markets and can&apos;t be compared with these.
       </p>
     </div>
   </SectionWrapper>
