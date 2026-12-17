@@ -6,7 +6,8 @@ import SectionHeading from 'components/SectionHeading';
 export const ModelsSection = () => (
   <SectionWrapper
     backgroundType="NONE"
-    customClasses={`${SECTION_BOX_CLASS} bg-slate-100`}
+    // The carousel's hidden slides stand outside the stage and would widen the page.
+    customClasses={`${SECTION_BOX_CLASS} bg-slate-100 overflow-x-clip`}
     id="models"
   >
     <div className="max-w-4xl mx-auto flex flex-col">

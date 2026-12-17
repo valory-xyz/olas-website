@@ -16,7 +16,7 @@ import { cn } from 'lib/utils';
  */
 
 type Metric = 'accuracy' | 'brier';
-type ModelId = 'base' | 'research' | 'olas' | 'gpt';
+type ModelId = 'base' | 'research' | 'olas' | 'inkling' | 'gpt';
 /** `[ISO date, value, lower CI, upper CI]`. */
 type Point = [string, number, number, number];
 
@@ -28,7 +28,13 @@ const SERIES_COLOR: Record<ModelId, string> = {
   base: '#929aa8',
   research: '#82b1e6',
   olas: '#7e22ce',
+  inkling: '#f0525a',
   gpt: '#179d78',
+};
+/** Names printed in their model's colour; coral text is darker than its bar to stay readable. */
+const NAME_COLOR: Partial<Record<ModelId, string>> = {
+  olas: SERIES_COLOR.olas,
+  inkling: '#c2364a',
 };
 // Reference models are dashed so the four lines are told apart by more than colour.
 const DASHED: ReadonlySet<ModelId> = new Set(['base', 'gpt']);
@@ -88,7 +94,7 @@ export type BarChartSpec = {
   formatTick: (v: number) => string;
   /** Width of the name column beside the bars; widen it for a longer model name. */
   labelColumn?: number;
-  /** `id` picks the bar colour: `base`, `research`, `olas` or `gpt`; anything else is grey. */
+  /** `id` picks the bar colour from `SERIES_COLOR`; anything else is grey. */
   models: { id: string; name: string; description: string; value: number }[];
 };
 
@@ -164,7 +170,6 @@ const BarChart = ({ spec, width }: { spec: BarChartSpec; width: number }) => {
         const top = i * rowHeight;
         const barY = top + (narrow ? 42 : 13);
         const { value } = model;
-        const isOlas = model.id === 'olas';
         return (
           <g key={model.id} aria-label={`${model.name}, ${model.description}: ${format(value)}`}>
             <title>{`${model.name}: ${format(value)}`}</title>
@@ -173,7 +178,7 @@ const BarChart = ({ spec, width }: { spec: BarChartSpec; width: number }) => {
               y={top + 19}
               fontSize={14}
               fontWeight={600}
-              fill={isOlas ? SERIES_COLOR.olas : INK}
+              fill={NAME_COLOR[model.id as ModelId] ?? INK}
             >
               {model.name}
             </text>

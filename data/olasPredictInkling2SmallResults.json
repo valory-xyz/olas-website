@@ -1,0 +1,41 @@
+{
+  "markets": 594,
+  "models": [
+    {
+      "id": "base",
+      "name": "Inkling 2 Small",
+      "description": "The base model",
+      "accuracy": 72.17,
+      "brier": 0.1658,
+      "auc": 0.8382,
+      "ece": 0.0616
+    },
+    {
+      "id": "inkling",
+      "name": "Olas-Predict-Inkling-2-Small",
+      "description": "The trained model",
+      "accuracy": 74.46,
+      "brier": 0.153,
+      "auc": 0.8646,
+      "ece": 0.0743
+    },
+    {
+      "id": "olas",
+      "name": "Olas-Predict-Qwen3.8-27B",
+      "description": "Previous model in the series",
+      "accuracy": 77.53,
+      "brier": 0.1602,
+      "auc": 0.8438,
+      "ece": 0.0587
+    },
+    {
+      "id": "gpt",
+      "name": "GPT-6.1 Sol",
+      "description": "Commercial reference",
+      "accuracy": 74.26,
+      "brier": 0.1621,
+      "auc": 0.8432,
+      "ece": 0.0736
+    }
+  ]
+}
