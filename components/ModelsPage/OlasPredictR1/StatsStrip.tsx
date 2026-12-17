@@ -39,10 +39,10 @@ export const StatsStrip = ({ stats = STATS }: { stats?: Stat[] }) => (
           <dt className="order-2 text-[14px] leading-5 tracking-[0.14px] text-[#7d8a9e]">
             {stat.label}
           </dt>
-          <dd className="order-1 flex items-baseline gap-x-1.5 text-[32px] font-semibold leading-10 text-black">
+          <dd className="order-1 flex flex-wrap items-baseline gap-x-1.5 text-[32px] font-semibold leading-10 text-black">
             {stat.value}
             {stat.qualifier && (
-              // Stays on the value's line: the tile is wide enough at every breakpoint.
+              // Beside the value, or under it when a long value fills a narrow tile.
               <span className="whitespace-nowrap text-sm font-medium leading-5">
                 {stat.qualifier}
               </span>

@@ -1,8 +1,8 @@
 /**
  * Animation for the model pages' hero illustration: question → prediction tool → model →
  * forecast, with signals travelling the connectors and a Canvas 2D body for the model: the
- * "cloud" (Olas-Predict-R1-14B) by default, or the Olas-Predict-Qwen3.8-27B logo's diamond
- * with its ten lines through the options. Ported
+ * "cloud" (Olas-Predict-R1-14B) by default, or another model's logo through the options: the
+ * Olas-Predict-Qwen3.8-27B diamond, the Olas-Predict-Inkling-2-Small pebble. Ported
  * from the design handoff (`olas-model-animation-handoff-2026-09-22/scene.html`); the timing
  * table and geometry are kept verbatim so the handoff's `preview.html` stays the visual
  * reference.
@@ -31,9 +31,10 @@ export type ModelIllustrationOptions = {
   /** Probability of Yes (0–100) announced to screen readers once the forecast lands. */
   probability: number;
   /**
-   * Silhouette of the model and the lines inside it: the cloud with five lines, or the
-   * Olas-Predict-Qwen3.8-27B logo's diamond with its ten. Same material, colours and motion
-   * either way. Default: cloud.
+   * Silhouette of the model and the lines inside it: the cloud with five lines, the
+   * Olas-Predict-Qwen3.8-27B logo's diamond with its ten, or the Olas-Predict-Inkling-2-Small
+   * logo's pebble in coral, with six bright lines over faint ones. Same material and motion
+   * every time. Default: cloud.
    */
   shape?: ModelShape;
   /** Where the connectors meet the model, as offsets from its centre. Default: the cloud's. */
@@ -41,7 +42,18 @@ export type ModelIllustrationOptions = {
   modelOut?: Point;
 };
 
-export type ModelShape = 'cloud' | 'diamond';
+export type ModelShape = 'cloud' | 'diamond' | 'pebble';
+/** Hues of the glass, plus how much more saturated and darker than violet it has to be. */
+type Palette = {
+  membrane: [number, number];
+  /** Top left, middle, bottom right. */
+  base: [number, number, number];
+  /** The three light spots: upper left, lower right, lower left. */
+  fields: [number, number, number];
+  folds: [number, number];
+  saturation: number;
+  lightness: number;
+};
 /** What the canvas draws: an outline that breathes with time, and the lines inside it. */
 type ModelBody = {
   outline: (time: number, energy: number, padding?: number) => Point[];
@@ -50,6 +62,9 @@ type ModelBody = {
   curves?: number[][];
   /** The lighter second shape behind: its offset from the body and how much larger it is. */
   back: { x: number; y: number; padding: number };
+  palette: Palette;
+  /** Thin still lines under the moving ones, one cubic each. */
+  faint?: number[][];
 };
 
 const CLOUD_IN: Point = { x: -28, y: -58 };
@@ -146,34 +161,93 @@ const DIAMOND_LINES = [
   [-82.7, 45.0, -30.0, 35.1, 18.0, 47.1, 82.6, 33.2],
   [-82.7, 54.7, -30.0, 63.6, 18.0, 22.5, 82.6, 35.0],
 ];
-const DIAMOND_POLAR = Array.from({ length: DIAMOND_OUTLINE.length / 2 }, (_, i) => {
-  const x = DIAMOND_OUTLINE[i * 2];
-  const y = DIAMOND_OUTLINE[i * 2 + 1];
-  return { angle: Math.atan2(y, x), radius: Math.hypot(x, y) };
+
+// The Olas-Predict-Inkling-2-Small logo, in the same units: its outline and its six bright lines.
+const PEBBLE_OUTLINE = [
+  74.0, -2.3, 73.8, 4.6, 73.1, 11.5, 71.8, 18.3, 70.0, 25.0, 67.5, 31.4, 64.4, 37.6, 60.6, 43.4,
+  56.3, 48.7, 51.3, 53.5, 45.8, 57.7, 39.8, 61.1, 33.4, 63.7, 26.7, 65.5, 19.9, 66.4, 12.9, 66.4,
+  6.1, 65.7, -0.7, 64.2, -7.2, 62.0, -13.6, 59.3, -19.8, 56.3, -25.8, 52.9, -31.7, 49.3, -37.5,
+  45.5, -43.1, 41.5, -48.6, 37.3, -53.8, 32.7, -58.6, 27.7, -63.0, 22.4, -66.8, 16.6, -69.8, 10.4,
+  -72.1, 3.9, -73.5, -2.9, -74.0, -9.7, -73.5, -16.6, -72.0, -23.4, -69.6, -29.8, -66.3, -35.9,
+  -62.2, -41.5, -57.4, -46.4, -52.1, -50.8, -46.3, -54.6, -40.1, -57.7, -33.7, -60.2, -27.1, -62.3,
+  -20.3, -63.8, -13.5, -65.0, -6.7, -65.8, 0.2, -66.3, 7.1, -66.4, 14.0, -66.0, 20.9, -65.2, 27.7,
+  -63.8, 34.3, -61.7, 40.6, -58.9, 46.5, -55.4, 52.1, -51.3, 57.0, -46.5, 61.4, -41.2, 65.2, -35.3,
+  68.2, -29.1, 70.6, -22.7, 72.4, -16.0, 73.5, -9.2,
+];
+const PEBBLE_LINES = [
+  [-91.9, -43.1, -31.8, -44.5, 28.3, -16.3, 88.4, -27.5],
+  [-91.9, -27.5, -31.8, -41.7, 28.3, -19.1, 88.4, -29.0],
+  [-91.9, -6.4, -31.8, -16.3, 28.3, -2.1, 88.4, -12.0],
+  [-91.9, 7.8, -31.8, 16.3, 28.3, -6.4, 88.4, 7.8],
+  [-91.9, 27.5, -31.8, 12.0, 28.3, 7.8, 88.4, 23.3],
+  [-91.9, 45.9, -31.8, 40.3, 28.3, 21.9, 88.4, 44.5],
+];
+/** The rest of the model around the bright lines: 34 thin ones, four units apart. */
+const PEBBLE_FAINT = Array.from({ length: 34 }, (_, i) => {
+  const y = (phase: number) => -66 + i * 4 + 5 * Math.sin(i * 0.42 + phase);
+  return [-91.9, y(0), -31.8, y(-2), 28.3, y(2.4), 88.4, y(0.4)];
 });
 
 /**
- * The logo's rounded square, turned slightly. It breathes with the cloud's wave at a small
- * amplitude laid over the fixed outline, so the four corners keep their roundness.
+ * A logo's outline from its x, y pairs. It breathes with the cloud's wave at a small amplitude
+ * laid over the fixed outline, so the corners keep their roundness.
  */
-function diamondOutline(time: number, energy: number, padding = 0) {
-  return DIAMOND_POLAR.map(({ angle, radius }) => {
-    const wave =
-      0.9 * Math.sin(angle * 3 + time * 0.3) +
-      1.1 * Math.cos(angle * 2 - time * 0.23 + 1.1) +
-      0.5 * Math.sin(angle * 5 + time * 0.22);
-    const r = (radius + padding + wave) * (1 - energy * 0.045);
-    return { x: Math.cos(angle) * r, y: Math.sin(angle) * r };
+function logoOutline(pairs: number[]): ModelBody['outline'] {
+  const polar = Array.from({ length: pairs.length / 2 }, (_, i) => {
+    const x = pairs[i * 2];
+    const y = pairs[i * 2 + 1];
+    return { angle: Math.atan2(y, x), radius: Math.hypot(x, y) };
   });
+  return (time, energy, padding = 0) =>
+    polar.map(({ angle, radius }) => {
+      const wave =
+        0.9 * Math.sin(angle * 3 + time * 0.3) +
+        1.1 * Math.cos(angle * 2 - time * 0.23 + 1.1) +
+        0.5 * Math.sin(angle * 5 + time * 0.22);
+      const r = (radius + padding + wave) * (1 - energy * 0.045);
+      return { x: Math.cos(angle) * r, y: Math.sin(angle) * r };
+    });
 }
 
+const VIOLET: Palette = {
+  membrane: [278, 291],
+  base: [294, 283, 267],
+  fields: [309, 262, 289],
+  folds: [293, 272],
+  saturation: 0,
+  lightness: 0,
+};
+/** The Inkling logo's coral: orange on the right, rose below. */
+const CORAL: Palette = {
+  membrane: [10, 14],
+  base: [16, 358, 338],
+  fields: [356, 24, 340],
+  folds: [20, 350],
+  saturation: 22,
+  lightness: -3,
+};
+
 const BODIES: Record<ModelShape, ModelBody> = {
-  cloud: { outline: cloudOutline, lines: 5, back: { x: -4.2, y: 2.8, padding: 1.4 } },
+  cloud: {
+    outline: cloudOutline,
+    lines: 5,
+    back: { x: -4.2, y: 2.8, padding: 1.4 },
+    palette: VIOLET,
+  },
   diamond: {
-    outline: diamondOutline,
+    outline: logoOutline(DIAMOND_OUTLINE),
     lines: DIAMOND_LINES.length,
     curves: DIAMOND_LINES,
     back: { x: -4.6, y: 4.2, padding: 1.6 },
+    palette: VIOLET,
+  },
+  pebble: {
+    outline: logoOutline(PEBBLE_OUTLINE),
+    lines: PEBBLE_LINES.length,
+    curves: PEBBLE_LINES,
+    back: { x: -4.6, y: 4.2, padding: 1.6 },
+    palette: CORAL,
+    faint: PEBBLE_FAINT,
   },
 };
 /** How far the logo's fixed lines sway, as a share of the cloud lines' wave. */
@@ -195,16 +269,19 @@ function colorField(
   radius: number,
   hue: number,
   energy: number,
-  opacity: number
+  opacity: number,
+  palette: Palette
 ) {
+  const tone = (h: number, s: number, l: number, a: number) =>
+    color(h, s + palette.saturation, l + palette.lightness, a);
   const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
   const pinkSoftness = hue >= 290 ? energy * 6 : 0;
-  gradient.addColorStop(0, color(hue, 62 + energy * 16 - pinkSoftness, 81 - energy * 17, opacity));
+  gradient.addColorStop(0, tone(hue, 62 + energy * 16 - pinkSoftness, 81 - energy * 17, opacity));
   gradient.addColorStop(
     0.42,
-    color(hue + 4, 60 + energy * 17 - pinkSoftness, 81 - energy * 15, opacity * 0.74)
+    tone(hue + 4, 60 + energy * 17 - pinkSoftness, 81 - energy * 15, opacity * 0.74)
   );
-  gradient.addColorStop(1, color(hue + 8, 60, 86, 0));
+  gradient.addColorStop(1, tone(hue + 8, 60, 86, 0));
   ctx.fillStyle = gradient;
   ctx.fillRect(-110, -110, 220, 220);
 }
@@ -372,6 +449,9 @@ function drawCloud(
   variant: string,
   body: ModelBody
 ) {
+  const { palette } = body;
+  const tone = (hue: number, saturation: number, lightness: number, alpha: number) =>
+    color(hue, saturation + palette.saturation, lightness + palette.lightness, alpha);
   ctx.save();
   ctx.translate(Math.sin(time * 0.18) * 2.6, Math.cos(time * 0.22) * 2.4);
   ctx.rotate(Math.sin(time * 0.14) * 0.065);
@@ -379,17 +459,17 @@ function drawCloud(
   ctx.translate(body.back.x + Math.sin(time * 0.25) * 1.2, body.back.y + Math.cos(time * 0.22));
   shape(ctx, body.outline(time, energy, body.back.padding));
   const membrane = ctx.createLinearGradient(-72, -43, 23, 57);
-  membrane.addColorStop(0, color(278, 58, 75 - energy * 8, 0.22));
-  membrane.addColorStop(1, color(291, 59, 85 - energy * 9, 0.06));
+  membrane.addColorStop(0, tone(palette.membrane[0], 58, 75 - energy * 8, 0.22));
+  membrane.addColorStop(1, tone(palette.membrane[1], 59, 85 - energy * 9, 0.06));
   ctx.fillStyle = membrane;
   ctx.fill();
   ctx.restore();
   const outline = body.outline(time, energy);
   shape(ctx, outline);
   const base = ctx.createLinearGradient(-66 + Math.sin(time * 0.18) * 10, -63, 55, 68);
-  base.addColorStop(0, color(294, 60 + energy * 12, 88 - energy * 10, 0.96));
-  base.addColorStop(0.45, color(283, 54 + energy * 19, 80 - energy * 11, 0.94));
-  base.addColorStop(1, color(267, 53 + energy * 20, 71 - energy * 12, 0.96));
+  base.addColorStop(0, tone(palette.base[0], 60 + energy * 12, 88 - energy * 10, 0.96));
+  base.addColorStop(0.45, tone(palette.base[1], 54 + energy * 19, 80 - energy * 11, 0.94));
+  base.addColorStop(1, tone(palette.base[2], 53 + energy * 20, 71 - energy * 12, 0.96));
   ctx.fillStyle = base;
   ctx.fill();
   ctx.save();
@@ -400,32 +480,35 @@ function drawCloud(
     (Math.sin(time * 0.34) * 34 - 20) * convergence,
     (Math.cos(time * 0.26) * 23 - 27) * convergence,
     81,
-    309,
+    palette.fields[0],
     energy,
-    0.79
+    0.79,
+    palette
   );
   colorField(
     ctx,
     (Math.cos(time * 0.28 + 1.2) * 29 + 31) * convergence,
     (Math.sin(time * 0.36) * 25 + 23) * convergence,
     70,
-    262,
+    palette.fields[1],
     energy,
-    0.73
+    0.73,
+    palette
   );
   colorField(
     ctx,
     (Math.sin(time * 0.31 + 2) * 30 - 29) * convergence,
     (Math.cos(time * 0.33) * 18 + 22) * convergence,
     68,
-    289,
+    palette.fields[2],
     energy,
-    0.59
+    0.59,
+    palette
   );
 
   const folds = [
-    { phase: 0.8, hue: 293, alpha: 0.25 },
-    { phase: 3.1, hue: 272, alpha: 0.18 },
+    { phase: 0.8, hue: palette.folds[0], alpha: 0.25 },
+    { phase: 3.1, hue: palette.folds[1], alpha: 0.18 },
   ];
   folds.forEach((fold) => {
     const points: Point[] = [];
@@ -439,12 +522,22 @@ function drawCloud(
     }
     shape(ctx, points);
     const wash = ctx.createLinearGradient(-56, -49, 47, 53);
-    wash.addColorStop(0, color(fold.hue, 66 + energy * 15, 94 - energy * 8, fold.alpha));
-    wash.addColorStop(0.64, color(fold.hue, 64 + energy * 16, 88 - energy * 9, 0.05));
-    wash.addColorStop(1, color(fold.hue, 64, 86, 0));
+    wash.addColorStop(0, tone(fold.hue, 66 + energy * 15, 94 - energy * 8, fold.alpha));
+    wash.addColorStop(0.64, tone(fold.hue, 64 + energy * 16, 88 - energy * 9, 0.05));
+    wash.addColorStop(1, tone(fold.hue, 64, 86, 0));
     ctx.fillStyle = wash;
     ctx.fill();
   });
+  if (body.faint) {
+    ctx.beginPath();
+    body.faint.forEach(([x0, y0, x1, y1, x2, y2, x3, y3]) => {
+      ctx.moveTo(x0, y0);
+      ctx.bezierCurveTo(x1, y1, x2, y2, x3, y3);
+    });
+    ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+    ctx.lineWidth = 0.45;
+    ctx.stroke();
+  }
   drawFilaments(ctx, filamentTime, energy, variant, body);
   ctx.restore();
   ctx.restore();

@@ -269,14 +269,14 @@ export const FEE_LIVE_SINCE_SEC = 1781503200; // 2026-06-15 06:00 UTC
 
 // Hero feature card — temporary. Remove after the run; greppable by HERO_FEATURE.
 export const HERO_FEATURE = {
-  headline: "Valory's open forecasting model approaches GPT-5.6",
+  headline: "Valory's new model forecasts close to GPT-6.1 Sol",
   // Two lines: the full name doesn't fit the card's width on one.
-  modelLines: ['Olas-Predict-', 'Qwen3.8-27B'],
-  url: '/blog/meet-olas-predict-qwen3.8-27B',
+  modelLines: ['Olas-Predict-', 'Inkling-2-Small'],
+  url: '/blog/meet-olas-predict-inkling-2-small',
 } as const;
 
-// A month after launch (2026-11-11). Keep the explicit Z.
-export const HERO_FEATURE_END = '2026-12-11T23:59:59Z';
+// The card runs for about a month. Keep the explicit Z.
+export const HERO_FEATURE_END = '2027-01-17T23:59:59Z';
 
 export const isHeroFeatureActive = (now: number = Date.now()): boolean => {
   const endsAt = Date.parse(HERO_FEATURE_END);

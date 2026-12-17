@@ -10,6 +10,7 @@ const tagVariants = cva(
         secondary: 'bg-[#F4F7FB] text-black',
         tertiary: 'bg-[#00998C0D] text-black',
         white: 'bg-[#FFFFFF0D] text-white',
+        coral: 'bg-[#F0525A0D] text-[#C2364A]',
       },
     },
     defaultVariants: {
@@ -25,6 +26,7 @@ const tagBordersVariants = cva('absolute w-2 h-2', {
       secondary: 'border-[#A3AEBB]',
       tertiary: 'border-[#00998C99]',
       white: 'border-[#FFFFFF80]',
+      coral: 'border-[#FB9A90]',
     },
   },
   defaultVariants: {
@@ -34,7 +36,7 @@ const tagBordersVariants = cva('absolute w-2 h-2', {
 
 type TagProps = {
   className?: string;
-  variant?: 'primary' | 'secondary' | 'tertiary' | 'white';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'white' | 'coral';
   children: React.ReactNode;
 };
 

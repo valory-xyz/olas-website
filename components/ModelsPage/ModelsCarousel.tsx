@@ -8,35 +8,30 @@ import { Tag } from 'components/ui/tag';
 import models from 'data/models.json';
 import { cn } from 'lib/utils';
 
-/** Unannounced models, shown as dimmed neighbours so the carousel reads as a set. */
-const PLACEHOLDER_COUNT = 3;
-
 /** Drag distance (px) past which a release advances a slide instead of snapping back. */
 const SWIPE_THRESHOLD = 50;
 
 /** Movement (px) that separates a click on the card from the start of a drag. */
 const DRAG_THRESHOLD = 5;
 
-type Slide = {
-  key: string;
-  title?: string;
+type Model = {
+  title: string;
   /** What the model is for, the same wording across models. */
-  description?: string;
+  description: string;
   /** The commercial model it is measured against. */
-  comparison?: string;
-  image?: string;
-  link?: string;
-  gradientColor?: string;
-  comingSoon: boolean;
+  comparison: string;
+  image: string;
+  link: string;
+  gradientColor: string;
+  /** Follows the logo: violet for dense models, coral for mixture-of-experts ones. */
+  tagVariant?: string;
 };
 
-const slides: Slide[] = [
-  ...models.map((model) => ({ ...model, key: model.link, comingSoon: false })),
-  ...Array.from({ length: PLACEHOLDER_COUNT }, (_, i) => ({
-    key: `coming-soon-${i}`,
-    comingSoon: true,
-  })),
-];
+/**
+ * Every model is on the stage twice. Three slides would leave no hidden place beside the
+ * stage, so a step would drag the card that leaves on one side across to the other.
+ */
+const slides: Model[] = [...models, ...models];
 
 /**
  * Signed distance from the active slide, wrapped so slide 0 sits next to the
@@ -66,15 +61,12 @@ const ARROW_CLASS =
   'absolute top-1/2 z-20 flex size-10 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-md transition-colors hover:bg-slate-50';
 
 /**
- * Both card faces. `agent-economy-card-opaque` is what stops the dimmed
- * neighbours reading through the centred card, which they do by default
- * because the shared gradient fades to 50% alpha at the bottom.
+ * `agent-economy-card-opaque` is what stops the dimmed neighbours reading through the
+ * centred card, which they do by default because the shared gradient fades to 50% alpha
+ * at the bottom. Packed tighter on phones.
  */
 const CARD_CLASS =
-  'agent-economy-card agent-economy-card-opaque p-10 flex flex-col gap-y-8 place-items-center text-center w-full h-full justify-center';
-
-/** A model card holds more than the placeholder, so it is packed tighter, most of all on phones. */
-const MODEL_CARD_CLASS = cn(CARD_CLASS, 'p-6 sm:p-10 gap-y-6');
+  'agent-economy-card agent-economy-card-opaque p-6 sm:p-10 flex flex-col gap-y-6 place-items-center text-center w-full h-full justify-center';
 
 /** Every model logo is exported on the same 240x208 canvas, so one size fits all of them. */
 const LOGO_WIDTH = 240;
@@ -83,9 +75,9 @@ const LOGO_HEIGHT = 208;
 /** Seconds between neighbouring logos' float cycles, so no two cards move in step. */
 const FLOAT_STAGGER = 2.1;
 
-const ModelCard = ({ slide, index }: { slide: Slide; index: number }) => (
+const ModelCard = ({ slide, index }: { slide: Model; index: number }) => (
   <Card
-    className={MODEL_CARD_CLASS}
+    className={CARD_CLASS}
     style={{ '--gradient-color': slide.gradientColor } as React.CSSProperties}
   >
     {/* Decorative: the title right below names the model. */}
@@ -99,12 +91,15 @@ const ModelCard = ({ slide, index }: { slide: Slide; index: number }) => (
       style={{ animationDelay: `${-index * FLOAT_STAGGER}s` }}
     />
     <div className="flex flex-col items-center">
-      <h5 className="font-semibold text-xl mb-2">{slide.title}</h5>
+      <h5 className="font-semibold text-xl mb-2 text-balance">{slide.title}</h5>
       <p className="text-slate-600">{slide.description}</p>
       {slide.comparison && (
         // 40px under the focus line. Most of that is an offset, not margin, so the logo and
         // the texts stay where the card's vertical centring put them.
-        <Tag variant="primary" className="top-7 mt-3 w-fit text-sm">
+        <Tag
+          variant={slide.tagVariant === 'coral' ? 'coral' : 'primary'}
+          className="top-7 mt-3 w-fit text-sm"
+        >
           {slide.comparison}
         </Tag>
       )}
@@ -112,27 +107,21 @@ const ModelCard = ({ slide, index }: { slide: Slide; index: number }) => (
   </Card>
 );
 
-const ComingSoonCard = () => (
-  <Card
-    className={CARD_CLASS}
-    // Neutral fill instead of the brand purple — an unannounced model should not
-    // look like a published one.
-    style={{ '--gradient-color': 'rgba(148, 163, 184, 0.25)' } as React.CSSProperties}
-  >
-    <div className="size-16 rounded-full bg-slate-300/50" />
-    <p className="font-semibold text-xl text-slate-500">Coming soon</p>
-  </Card>
-);
-
 export const ModelsCarousel = () => {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [{ activeIndex, previousIndex }, setPosition] = useState({
+    activeIndex: 0,
+    previousIndex: 0,
+  });
   const [dragX, setDragX] = useState(0);
   const dragStartX = useRef<number | null>(null);
   // Survives the drag reset so the click that follows a drag can be suppressed.
   const didDrag = useRef(false);
 
   const step = useCallback((direction: number) => {
-    setActiveIndex((current) => (current + direction + slides.length) % slides.length);
+    setPosition(({ activeIndex: current }) => ({
+      activeIndex: (current + direction + slides.length) % slides.length,
+      previousIndex: current,
+    }));
   }, []);
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
@@ -202,19 +191,24 @@ export const ModelsCarousel = () => {
           {slides.map((slide, index) => {
             const offset = getOffset(index, activeIndex, slides.length);
             const isActive = offset === 0;
+            // The slide that wraps from one end to the other does it at once. After quick
+            // clicks it can still be fading out, and would fly across the stage.
+            const isWrapping =
+              Math.abs(offset - getOffset(index, previousIndex, slides.length)) > 1;
 
             return (
               <div
-                key={slide.key}
+                key={index}
                 role="group"
                 aria-roledescription="slide"
-                aria-label={`${index + 1} of ${slides.length}`}
+                aria-label={`${(index % models.length) + 1} of ${models.length}`}
+                aria-hidden={!isActive}
                 style={getSlideStyle(offset, dragX)}
                 className={cn(
                   'absolute inset-0',
                   // Transitions off mid-drag so the card tracks the pointer, then
                   // back on for the release so it eases into place.
-                  isDragging
+                  isDragging || isWrapping
                     ? 'transition-none'
                     : 'transition-[transform,opacity] duration-500 ease-out motion-reduce:transition-none',
                   // Only the centred card takes clicks — a half-hidden neighbour
@@ -222,23 +216,18 @@ export const ModelsCarousel = () => {
                   isActive ? 'cursor-grab active:cursor-grabbing' : 'pointer-events-none'
                 )}
               >
-                {slide.comingSoon ? (
-                  <ComingSoonCard />
-                ) : (
-                  <Link
-                    href={slide.link}
-                    tabIndex={isActive ? 0 : -1}
-                    aria-hidden={!isActive}
-                    draggable={false}
-                    // A drag that ends on the card must not also follow the link.
-                    onClick={(event) => {
-                      if (didDrag.current) event.preventDefault();
-                    }}
-                    className="block h-full w-full"
-                  >
-                    <ModelCard slide={slide} index={index} />
-                  </Link>
-                )}
+                <Link
+                  href={slide.link}
+                  tabIndex={isActive ? 0 : -1}
+                  draggable={false}
+                  // A drag that ends on the card must not also follow the link.
+                  onClick={(event) => {
+                    if (didDrag.current) event.preventDefault();
+                  }}
+                  className="block h-full w-full"
+                >
+                  <ModelCard slide={slide} index={index} />
+                </Link>
               </div>
             );
           })}

@@ -86,7 +86,7 @@ const ForecastCard = ({ forecast, index }: { forecast: Forecast; index: number }
       </span>
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:gap-8">
         <div className="flex flex-1 flex-col gap-2">
-          <p className="text-base leading-6 text-slate-800">{forecast.question}</p>
+          <p className="text-pretty text-base leading-6 text-slate-800">{forecast.question}</p>
           {hasTranscript && (
             <button
               type="button"
@@ -147,7 +147,8 @@ export const ExampleForecasts = ({
 }: {
   forecasts?: Forecast[];
 }) => (
-  <SectionWrapper backgroundType="NONE" customClasses={`${SECTION_BOX_CLASS} bg-white`}>
+  // Less space above: the section before it is white too, so full padding on both adds up.
+  <SectionWrapper backgroundType="NONE" customClasses={`${SECTION_BOX_CLASS} bg-white lg:pt-6`}>
     <div className="mx-auto flex max-w-[872px] flex-col">
       <h2 className="mb-4 text-center text-[40px] font-semibold text-black">Example forecasts</h2>
       <p className="mb-10 text-center text-lg leading-6 text-slate-600">
