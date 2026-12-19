@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { getOlasApiUrl } from './olas-api.ts';
+import { getOlasApiUrl, handleOlasApiRequest } from './olas-api.ts';
 
 const BASE_URL = 'https://api.example.test';
 
@@ -20,4 +20,49 @@ test('getOlasApiUrl: returns null for an endpoint that is not listed', () => {
 test('getOlasApiUrl: returns null for a missing or non-string value', () => {
   assert.equal(getOlasApiUrl(BASE_URL, undefined), null);
   assert.equal(getOlasApiUrl(BASE_URL, ['total_supply']), null);
+});
+
+const fakeFetch = (payload) => {
+  const calls = [];
+  const fetch = async (url) => {
+    calls.push(url);
+    return { json: async () => payload };
+  };
+  return { fetch, calls };
+};
+
+test('handleOlasApiRequest: returns 404 for an unlisted endpoint without calling fetch', async () => {
+  const { fetch, calls } = fakeFetch({ data: 1 });
+
+  const response = await handleOlasApiRequest({ baseUrl: BASE_URL, endpoint: 'unknown', fetch });
+
+  assert.deepEqual(response, { status: 404, body: { error: 'Not found' } });
+  assert.deepEqual(calls, []);
+});
+
+test('handleOlasApiRequest: forwards a listed endpoint to the upstream URL', async () => {
+  const { fetch, calls } = fakeFetch({ data: '1000' });
+
+  const response = await handleOlasApiRequest({
+    baseUrl: BASE_URL,
+    endpoint: 'total_supply',
+    fetch,
+  });
+
+  assert.deepEqual(response, { status: 200, body: { data: '1000' } });
+  assert.deepEqual(calls, [`${BASE_URL}/total_supply`]);
+});
+
+test('handleOlasApiRequest: returns 500 when the upstream request fails', async () => {
+  const fetch = async () => {
+    throw new Error('network down');
+  };
+
+  const response = await handleOlasApiRequest({
+    baseUrl: BASE_URL,
+    endpoint: 'circulating_supply',
+    fetch,
+  });
+
+  assert.deepEqual(response, { status: 500, body: { error: 'Internal server error' } });
 });
