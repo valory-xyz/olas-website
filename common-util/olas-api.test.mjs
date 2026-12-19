@@ -41,7 +41,7 @@ test('handleOlasApiRequest: returns 404 for an unlisted endpoint without calling
 });
 
 test('handleOlasApiRequest: forwards a listed endpoint to the upstream URL', async () => {
-  const { fetch, calls } = fakeFetch({ data: '1000' });
+  const { fetch, calls } = fakeFetch({ data: '1000', other: 'x' });
 
   const response = await handleOlasApiRequest({
     baseUrl: BASE_URL,
