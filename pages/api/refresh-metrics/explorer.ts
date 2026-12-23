@@ -1,4 +1,5 @@
 import { ExplorerMetricsData, fetchAllExplorerMetrics } from 'common-util/api/explorer';
+import { requireCronAuth } from 'common-util/cron-auth';
 import { getSnapshot, saveSnapshot } from 'common-util/snapshot-storage';
 import { NextApiRequest, NextApiResponse } from 'next';
 
@@ -8,9 +9,7 @@ const toInt = (value: unknown): number | undefined => {
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method !== 'GET') {
-    return res.status(405).json({ message: 'Method not allowed' });
-  }
+  if (!requireCronAuth(req, res)) return;
 
   try {
     // Accuracy/ROI fetch a recent window and merge into the prior stored series, so a

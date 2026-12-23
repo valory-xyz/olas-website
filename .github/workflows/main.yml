@@ -162,6 +162,9 @@ jobs:
       # a rate-limited chain dropping out of a published total.
       - name: Run rpc-pace unit tests
         run: yarn rpc-pace:test
+      # Refresh routes only run for Vercel cron calls; every handler must call the guard first.
+      - name: Run cron-auth unit tests
+        run: yarn cron-auth:test
 
   install-hooks:
     name: Install-hook diff

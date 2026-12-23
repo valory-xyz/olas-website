@@ -86,6 +86,14 @@ Current schedules in `vercel.json`:
 - `/api/refresh-metrics/agent-economies` — every 2 hours
 - `/api/refresh-metrics/other` — every 6 hours
 
+Refresh routes only run for Vercel cron calls. Set `CRON_SECRET` in the Vercel project (Production); Vercel then sends `Authorization: Bearer <CRON_SECRET>` with each cron request. Manual runs (backfills, preview triggers) send the same header:
+
+```bash
+curl -H "Authorization: Bearer $CRON_SECRET" https://<host>/api/refresh-metrics/main
+```
+
+Without `CRON_SECRET` the routes answer 401, except under `yarn dev`.
+
 ### Breaking Changes
 
 > **⚠️ Important:** When making breaking changes to the metrics schema (adding/removing/renaming fields), you **must update the blob prefix** to create a new version of the blobs.
@@ -95,7 +103,7 @@ During ISR, Next.js expects the stored blob schema to match what the page compon
 **To introduce a new blob version:**
 
 1. Update the prefix in `common-util/snapshot-storage.ts` (e.g., `metrics-2025-01-30-${process.env.NODE_ENV}`)
-2. On Vercel preview builds, manually trigger the refresh-metrics endpoints. This will populate the new blobs.
+2. On Vercel preview builds, manually trigger the refresh-metrics endpoints (with the `Authorization` header above). This will populate the new blobs.
 3. Once the build is live, old blobs can be cleaned up from the Vercel Blob dashboard
 
 The blob filename prefix is defined in `common-util/snapshot-storage.ts`:

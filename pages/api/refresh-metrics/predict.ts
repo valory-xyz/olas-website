@@ -1,11 +1,10 @@
 import { fetchAllPredictMetrics, PREDICT_SNAPSHOT_CATEGORY } from 'common-util/api/predict';
+import { requireCronAuth } from 'common-util/cron-auth';
 import { saveSnapshot } from 'common-util/snapshot-storage';
 import { NextApiRequest, NextApiResponse } from 'next';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
-  if (req.method !== 'GET') {
-    return res.status(405).json({ message: 'Method not allowed' });
-  }
+  if (!requireCronAuth(req, res)) return;
 
   try {
     const metrics = await fetchAllPredictMetrics();
