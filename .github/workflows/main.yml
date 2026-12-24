@@ -162,6 +162,9 @@ jobs:
       # a rate-limited chain dropping out of a published total.
       - name: Run rpc-pace unit tests
         run: yarn rpc-pace:test
+      # olas-api limits which endpoints the /api/olas route forwards.
+      - name: Run olas-api unit tests
+        run: yarn olas-api:test
 
   install-hooks:
     name: Install-hook diff
