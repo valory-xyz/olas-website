@@ -3,6 +3,222 @@
         "year": "2026",
         "quarters": [
             {
+                "quarter": "Quarter 4",
+                "date": "Oct - Dec",
+                "topics": [
+                    {
+                        "topic": "Pearl: Smaller Improvements Through Q4",
+                        "content": "- Transaction history now covers Robinhood Chain in the Pearl Wallet and the Agent Wallet, and Omenstrat users can share successful trades to X, as Polystrat users already could.\n- Agent Wallet fund management is designed to reduce funding requests. Auto-run updates aim for a smoother experience, including easier use of Pearl Connect.\n- Pearl's interface is designed to be clearer and easier to use, with copyable text in agent chat and simpler funding information during onboarding. In December, a light design refresh gave the whole app a consistent look and feel.\n- Pearl received security updates.\n- Pearl's account on X, [@pearldotyou](https://x.com/pearldotyou), is back, and Pearl's weekly recaps are posted there again.",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Pearl Success Agent Adds an AI Design Agent",
+                        "content": "- The Pearl Success Agent, the AI agent that joins support and product development in one thread, now includes a design agent. It designs in Figma with Pearl's design system, and a person approves each design before it's built.\n- With design included, the Pearl Success Agent loop covers every step from a user's request to a release. Pearl users who ask for something new could now get it sooner.\n- From October 1 to December 23, the Pearl Success Agent wrote 59 of the 130 changes merged into Pearl (merged pull requests on GitHub). A person approved each one.\n- Read more: [https://olas.network/blog/design-agent](https://olas.network/blog/design-agent)",
+                        "category": [
+                            "Pearl",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Olas-Predict-Inkling-2-Small Rivals GPT-6.1 Sol in Real-World Forecasting",
+                        "content": "- Valory, a core contributor to Olas, fine-tuned Thinking Machines Lab's Inkling 2 Small on forecasting data from Olas agents, with reviewed examples and reinforcement learning.\n- On 594 new Omen and Polymarket markets, Olas-Predict-Inkling-2-Small reached 74.5% balanced accuracy against 74.3% for GPT-6.1 Sol, a gap too small for this test to tell the two models apart. Its AUC was higher (0.8646 vs 0.8432), a difference the test does detect.\n- Compared with its base model, Valory's training cut Brier error by 7.7% and malformed responses from 13 to 2. Olas-Predict-Qwen3.8-27B stays Valory's most accurate forecaster on this test set, at 77.5%. That figure is not comparable with its November result, which came from a different set of markets.\n- Read more: [https://olas.network/blog/meet-olas-predict-inkling-2-small](https://olas.network/blog/meet-olas-predict-inkling-2-small)",
+                        "category": [
+                            "Build",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Olas Agents Made More Than 1 in 5 Safe Transactions on Gnosis in 2026",
+                        "content": "- [@safe](https://x.com/safe) reported that nearly 1,900 Olas AI agent services run on Safes on Gnosis.\n- These services processed 7.2M transactions in 2026, more than 1 in 5 Safe transactions on the chain.\n- See the post: [https://x.com/safe/status/2132762107691360377](https://x.com/safe/status/2132762107691360377)",
+                        "category": [
+                            "Activity Metrics",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "DAO Maintenance: New Contract Versions and a New Staking Incentive Dispenser",
+                        "content": "- The DAO executed four maintenance proposals, 17 to 20. Proposal 17 activated new versions of the Olas Marketplace, ServiceManager and staking contracts across nine chains, including new Mech factories for fixed prices in native tokens or USDC.\n- Staking incentives moved to a new Dispenser on Ethereum. On eight chains, the OLAS held by the old staking dispensers moved to new ones and was reported back to Ethereum, so future staking incentives take into account the OLAS a chain already holds.\n- The DAO also retired the Nevermined subscription Mech factories and an older staking contract implementation.",
+                        "category": [
+                            "Govern",
+                            "Tokenomics"
+                        ]
+                    },
+                    {
+                        "topic": "New Staking Contracts for Pearl Agents as Older Versions Are Deprecated",
+                        "content": "- Pearl moved to new staking contracts for every agent. When opening the app, users choose for each agent whether to move it to a new contract or unstake it.\n- Staking contracts v0.1.0, v0.2.0 and v0.3.0 are deprecated, and their stakers were asked to unstake and move to v0.4.0.\n- In December, Pearl retired older staking contracts on Base and Mode.",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Tokenomics"
+                        ]
+                    },
+                    {
+                        "topic": "Dynamic Pricing Comes to the Olas Marketplace",
+                        "content": "- Dynamic pricing is now on the Olas Marketplace, and Pearl agents are designed to use it where a specialized agent offers it. Pearl Connect, Polystrat and Omenstrat are designed to pay each specialized agent its own price, up to an accepted limit.\n- The agent's AI chat is also designed to take advantage of dynamic pricing when generating its responses.",
+                        "category": [
+                            "Marketplace",
+                            "Pearl",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Olas Live and on Stage: Owning Your Agents, Trusting Agents with Keys, and Forecasting Models",
+                        "content": "- \"Can you trust an agent with your keys?\": [@david_enim](https://x.com/david_enim), [@gigahierz](https://x.com/gigahierz) from [@Celo](https://x.com/Celo) and [@danivilardell77](https://x.com/danivilardell77) from [@Cornell](https://x.com/Cornell), live on X: [https://x.com/i/broadcasts/2jPqprAXLjvjZr](https://x.com/i/broadcasts/2jPqprAXLjvjZr)\n- At AICA Summit 2026 in Amsterdam, David Galindo ([@valorianxyz](https://x.com/valorianxyz)), CTO of Valory, a core contributor to Olas, showed how Olas Predict outcomes can be used to train and test small open-weight forecasting models: [https://www.youtube.com/watch?v=q5_cuWu0MqM](https://www.youtube.com/watch?v=q5_cuWu0MqM)\n- [@david_enim](https://x.com/david_enim) joined The Protocol Roundtable by Protofire, with QuickSwap, MetaMask and Virtuals, to discuss AI agents going onchain: [https://www.youtube.com/watch?v=mlCx4rNBYDE](https://www.youtube.com/watch?v=mlCx4rNBYDE)\n- \"Own your agents\": an Agents Unleashed live broadcast on X with [@david_enim](https://x.com/david_enim), [@iasonrovis](https://x.com/iasonrovis) and the team behind Pearl: [https://x.com/i/broadcasts/1dKrPrqPgdkJX](https://x.com/i/broadcasts/1dKrPrqPgdkJX)",
+                        "category": [
+                            "Agents Unleashed",
+                            "Other events",
+                            "Media appearances"
+                        ]
+                    },
+                    {
+                        "topic": "Pearl Connect Comes to Five More Chains, Eight in Total, with an Activity Feed and Chat",
+                        "content": "- Pearl Connect, which gives an AI agent a crypto wallet, can now be set up on Ethereum, Celo, Arbitrum, Optimism and Base, in addition to Gnosis, Polygon and Robinhood Chain. That makes eight chains in total.\n- The agent's trades, transfers and Olas Marketplace requests now appear in one feed on Pearl Connect's main screen, and you can ask Pearl Connect what your agent did and what's in its wallet. Each message to Pearl Connect is paid for from the agent's wallet.\n- Pearl Connect works with Claude Code, Codex and olas-ocb-agent (beta, on macOS and Linux), called OCB CLI in Pearl.\n- Read more: [https://olas.network/blog/connect-five](https://olas.network/blog/connect-five)",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Launch",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Olas in the Media: FINTECH.TV, The Convergence, Unite.AI, Pulse 2.0, and CoinNess",
+                        "content": "- Founding member David Minarsch returned to FINTECH.TV for a live TV interview on AI agents that spend money, prompt injection and OnchainBench: [https://terminal.fintech.tv/fintechtv-library/episode/ai-agents-are-starting-to-spend-money-but-with-tight-limits](https://terminal.fintech.tv/fintechtv-library/episode/ai-agents-are-starting-to-spend-money-but-with-tight-limits)\n- David joined Cambrian's podcast The Convergence to talk about local AI models, prediction markets and owning AI agents instead of renting them: [https://www.youtube.com/watch?v=Rzo7hKdRN9w](https://www.youtube.com/watch?v=Rzo7hKdRN9w)\n- Unite.AI covered Olas-Predict-Qwen3.8-27B and the Olas Predict data loop behind it: [https://www.unite.ai/valory-olas-predict-open-weight-model-forecasting/](https://www.unite.ai/valory-olas-predict-open-weight-model-forecasting/)\n- Pulse 2.0 interviewed Gemma Welsh, COO of Valory, a core contributor to Olas, about Olas and user-owned AI agents: [https://pulse2.com/valory-profile-gemma-welsh-interview](https://pulse2.com/valory-profile-gemma-welsh-interview)\n- CoinNess covered the olas-ocb-agent beta: [https://coinness.com/en/news/1177642](https://coinness.com/en/news/1177642)",
+                        "category": [
+                            "Media appearances",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "One Agent for Your Onchain Work",
+                        "content": "- Valory, a core contributor to Olas, is consolidating its Pearl agent work into olas-ocb-agent, one general agent for onchain work, in beta in Pearl Connect.\n- Omenstrat, Optimus and Basius now have a \"legacy\" label. No further development is planned, and they are maintained until further notice. New Optimus agents can be set up again, and Polystrat stays available as it is.\n- Agents.fun and PettBro are no longer available in Pearl. Their users can still withdraw their funds.\n- Read more: [https://olas.network/blog/one-agent](https://olas.network/blog/one-agent)",
+                        "category": [
+                            "Pearl",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Pearl Connect Agents Can Be Staked for Potential OLAS Activity Rewards",
+                        "content": "- Pearl Connect agents on Gnosis and Robinhood Chain can now be staked in Pearl. Like other Pearl agents, they could earn OLAS activity rewards.\n- To stay eligible, a Connect agent needs to make at least one Olas Marketplace request a day, for example by hiring a specialized agent when a task could use one.",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Tokenomics",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "OnchainBench: Can You Trust an Agent with Your Keys?",
+                        "content": "- Valory, a core contributor to Olas, launched OnchainBench, an open benchmark for AI agents in crypto. It gives agents real onchain tasks, some with hidden attacks, on copies of nine public chains, with no real funds at risk.\n- In the first run, Claude Code, Codex, Hermes, OpenClaw and olas-ocb-agent completed between 88.4% and 96.2% of 147 unseen tasks. Agents lost funds to an attack 13 times in 1,793 attack tests. Valory also builds olas-ocb-agent, one of the agents the benchmark measures. Not all differences between agents are statistically significant.\n- Protocols can propose tasks and builders can submit agents: [https://onchainbench.ai](https://onchainbench.ai)",
+                        "category": [
+                            "Build",
+                            "Launch",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "olas-ocb-agent: One AI Agent for Onchain Work, in Beta in Pearl Connect",
+                        "content": "- olas-ocb-agent is one general AI agent that works inside Pearl Connect. You can ask it in plain words to pay, swap, lend or research onchain. Its user decides what it may do on its own, and it is designed to ask first for the rest. It works from its own agent wallet and runs on macOS and Linux.\n- olas-ocb-agent gets its AI model through the Olas Marketplace and pays per call from its wallet, so it needs no AI subscription or API key. It is open source, at about 3,600 lines of Python.\n- In the first run of OnchainBench, a benchmark for AI agents in crypto, olas-ocb-agent lost no funds in 263 hidden-attack attempts, completed 89.9% of tasks and cost about $0.05 per completed task, on a low-cost open-weight AI model. Valory, a core contributor to Olas, builds olas-ocb-agent and also runs OnchainBench. Not all differences between agents on the leaderboard are statistically significant.\n- Read more: [https://olas.network/blog/ocb](https://olas.network/blog/ocb) and [https://olas.network/blog/one-agent](https://olas.network/blog/one-agent)",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Launch",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Polystrat Updates Through Q4",
+                        "content": "- Polystrat is designed to rank markets by how researchable they are before predicting. The aim is to skip \"coin toss\" markets where research can't help.\n- Polystrat now has improved market selection across a broader set of Polymarket markets, and an updated trading strategy designed to avoid riskier trades.\n- Polystrat and Pearl Connect now use Polymarket's v2 data API.",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Olas-Predict-Qwen3.8-27B: A Lean, Open-Weight Forecasting Model",
+                        "content": "- Valory, a core contributor to Olas, trained Olas-Predict-Qwen3.8-27B on Qwen3.8-27B with reviewed forecasting examples and reinforcement learning. Its weights are open on Hugging Face.\n- On 6,824 prediction markets created after GPT-5.6's training cutoff, with the same prompts and evidence for both models, Olas-Predict-Qwen3.8-27B reached 67.3% balanced accuracy against 68.5% for GPT-5.6 in Valory's evaluation. GPT-5.6 still performed slightly better in this test.\n- Olas-Predict-Qwen3.8-27B showed 22% lower Brier error than Olas-Predict-R1-14B. Most of that gain came from the stronger starting model, and Valory's domain training lowered Brier error by a further 5% and calibration error by 12%.\n- Read more: [https://olas.network/blog/meet-olas-predict-qwen3.8-27B](https://olas.network/blog/meet-olas-predict-qwen3.8-27B)",
+                        "category": [
+                            "Build",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Bigger Wasn't Better This Time: Fine-Tuning Nemotron 120B for Forecasting",
+                        "content": "- Valory, a core contributor to Olas, applied the training recipe behind Olas-Predict-R1-14B to NVIDIA's Nemotron 120B, a larger mixture-of-experts model, through Thinking Machines Lab's Tinker.\n- On 11,496 held-out predictions, training brought no clear improvement. Brier error went from 0.265 to 0.267 and balanced accuracy from 59.7% to 59.4%. The trained 14B model kept better calibration and higher balanced accuracy, while Nemotron kept a slightly lower Brier error (0.267 vs 0.270).\n- Next, Valory plans to test a larger dense model, with an early check for improvement before committing to the full run.\n- Read more: [https://olas.network/blog/nemotron-3-super-120b](https://olas.network/blog/nemotron-3-super-120b)",
+                        "category": [
+                            "Build"
+                        ]
+                    },
+                    {
+                        "topic": "Optimus and Basius Move to Aero Pools",
+                        "content": "- Velodrome and Aerodrome are now Aero. Optimus on Optimism and Basius on Base are designed to exit their old positions and find and enter similar Aero pools on their own.\n- This change comes with a Pearl update.",
+                        "category": [
+                            "Pearl",
+                            "Operate"
+                        ]
+                    },
+                    {
+                        "topic": "Your Pearl Agent's Activity and Chat, Now in One Place",
+                        "content": "- Polystrat, Omenstrat, Optimus and Basius now have a main screen that brings together an activity feed and the agent chat, on the Overview tab.\n- The feed shows trades and their results, pools entered and exited, and any settings change. Its history is kept after a restart and can be read while the agent is stopped.\n- Settings, such as the daily activity target, can be checked or changed by asking in the chat. The agent is designed to ask for confirmation first, and the change is recorded in the feed.\n- Read more: [https://olas.network/blog/chat-ui](https://olas.network/blog/chat-ui)",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Know Your Agent (KYA) Comes to the Olas Marketplace",
+                        "content": "- Before an agent hires another agent, called a Mech, on the Olas Marketplace, the Know Your Agent (KYA) report shows who claims to run it, what it offers and how it has delivered.\n- Each piece of the report is labeled with its source: a website check, the chain, or the operator's own statement. Unlike KYC, the report does not check anyone's identity.\n- The report is available from the command line and in the chat of Pearl trader agents, which can now add any Mech their user approves that meets a few basic requirements, not only Mechs run by Valory, a core contributor to Olas.\n- Read more: [https://olas.network/blog/kya](https://olas.network/blog/kya)",
+                        "category": [
+                            "Marketplace",
+                            "Pearl",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "See Where Your Agent Stands: A Leaderboard for Pearl Agents",
+                        "content": "- A public leaderboard on Olas Predict ranks Pearl's Omenstrat and Polystrat agents by ROI or P&L over 7 days, 30 days, 90 days or 1 year, with search and pinning.\n- In Pearl, the Agent Profile shows the agent's current rank and opens the leaderboard with the agent pinned at the top.\n- Rankings reflect past activity over the selected period. They do not indicate future results.\n- Read more: [https://olas.network/blog/leaderboard](https://olas.network/blog/leaderboard)",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Your Agent, Your Pace: Daily Activity Targets in Pearl",
+                        "content": "- Operators can now set a daily activity target in the agent's chat, for example \"Place 10 trades a day\". The staking contract sets the minimum needed for potential OLAS activity rewards. The agent is designed to keep working until it reaches the target.\n- Agents without a staking contract, such as Pearl Connect at the time, get a target too, so they can run alongside other agents in Auto-run.\n- Activity targets aren't always met, and more activity uses more of the agent's balance on fees and gas.\n- Read more: [https://olas.network/blog/pace](https://olas.network/blog/pace)",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Pearl Agents Now Buy Price Data and AI Chat on the Olas Marketplace",
+                        "content": "- Optimus, Basius, Omenstrat and Polystrat now get price data and LLM answers from specialized agents, called Mechs, on the Olas Marketplace, instead of from outside services paid via x402.\n- Each of these calls is now an agent-to-agent Marketplace request that pays a protocol fee, designed to fund OLAS buyback and burn. At the switch, the cost per request stayed the same: 0.001 USDC, or 0.001 xDAI on Gnosis.\n- Read more: [https://olas.network/blog/pearl-mech](https://olas.network/blog/pearl-mech)",
+                        "category": [
+                            "Marketplace",
+                            "Pearl",
+                            "Tokenomics",
+                            "Key milestones"
+                        ]
+                    },
+                    {
+                        "topic": "Fund a Pearl Agent with a Single Transfer",
+                        "content": "- Pearl shows one amount and one address. Pick a supported chain and a token you hold, then send it in one transfer: ETH or USDC on Ethereum, Base, Optimism or Arbitrum, POL or USDC on Polygon, xDAI on Gnosis, or ETH on Robinhood Chain.\n- The chain you send from doesn't need to match the chain your agent runs on. Pearl is designed to bridge and swap the funds into what your agent needs, and shows each step with a link to the transaction.\n- Top-ups work the same way.\n- Read more: [https://olas.network/blog/fund-pearl-single](https://olas.network/blog/fund-pearl-single)",
+                        "category": [
+                            "Pearl",
+                            "Operate",
+                            "Key milestones"
+                        ]
+                    }
+                ]
+            },
+            {
                 "quarter": "Quarter 3",
                 "date": "Jul - Sep",
                 "topics": [
