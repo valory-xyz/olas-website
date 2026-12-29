@@ -18,7 +18,8 @@
         "description": "Trades Polymarket prediction markets for you while you do something else.",
         "image": "/images/agents/polystrat.png",
         "link": "https://www.pearl.you/polystrat",
-        "isExternal": true
+        "isExternal": true,
+        "isLegacy": true
       },
       {
         "title": "Omenstrat",
