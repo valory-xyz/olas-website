@@ -113,7 +113,7 @@ export const STAKING_SUBGRAPHS_WITH_CLAIMED_TOTALS: Exclude<
 >[] = ['gnosis', 'base', 'optimism', 'polygon'];
 
 // VoteWeighting on Ethereum — its nominees define the officially maintained staking programs.
-export const VOTE_WEIGHTING_ADDRESS = '0x95418b46d5566D3d1ea62C12Aea91227E566c5c1';
+export const VOTE_WEIGHTING_ADDRESS = '0xe8748e2CE2a4621425499bd26Aa8EF95Cf0C0730';
 
 export const TELEGRAM_INVITE_URL = 'https://t.me/olaschat';
 
@@ -237,7 +237,7 @@ export const MECH_AGENT_CLASSIFICATION = {
 /**
  * List of staking contracts currently available for staking on different chains
  * Source: https://operate.olas.network/contracts
- * TODO: read directly from https://etherscan.io/address/0x95418b46d5566D3d1ea62C12Aea91227E566c5c1#readContract#F9
+ * TODO: read directly from https://etherscan.io/address/0xe8748e2CE2a4621425499bd26Aa8EF95Cf0C0730#readContract#F9
  **/
 export const MODIUS_STAKING_CONTRACTS = [
   '0x534C0A05B6d4d28d5f3630D6D74857B253cf8332',
